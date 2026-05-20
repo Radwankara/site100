@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بنك الدم المصري</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <style>
+         body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+            /* تعويض ارتفاع النافبار الثابت */
+        } 
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#fff1f2', 100: '#ffe4e6', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d' },
+                        dark: '#0f172a',
+                    },
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'], tajawal: ['Tajawal', 'sans-serif'] },
+                    boxShadow: { 'glow': '0 0 20px rgba(239, 68, 68, 0.5)', 'card': '0 10px 30px -5px rgba(0, 0, 0, 0.1)' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full top-0 z-50 glass" id="navbar">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- اللوجو -->
+                <a href="index.html" class="flex items-center gap-2 sm:gap-3 cursor-pointer group site-logo flex-shrink-0 min-w-0">
+                    <div class="relative flex-shrink-0">
+                        <img src="logo.svg" alt="بنك الدم المصري" class="logo-img drop-shadow-lg">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="logo-title font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                        <p class="logo-subtitle text-[10px] text-red-600 font-bold mt-1 tracking-wider uppercase">حياة جديدة لكل قطرة</p>
+                    </div>
+                </a>
+
+                <!-- روابط الديسكتوب -->
+                <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">الرئيسية</a>
+                <a href="Patient_page.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">المريض</a>
+                <a href="search.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">البحث عن متبرع</a>
+                <a href="terms.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">شروط التبرع</a>
+                <a href="benefits.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">فوائد التبرع</a>
+                <a href="risks.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">موانع التبرع</a>
+                <a href="contact.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">للتواصل معنا</a>
+                </div>
+
+                <!-- أزرار الدخول - ديسكتوب فقط -->
+                <div class="nav-auth">
+                    <a href="login.html" class="font-bold text-slate-600 hover:text-red-600 transition text-sm px-3">تسجيل الدخول</a>
+                    <a href="#" onclick="window._goRegisterDonor();return false;" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-full font-bold shadow-lg transition text-sm cursor-pointer">سجل كمتبرع</a>
+                </div>
+
+                <!-- زر القائمة - موبايل -->
+                <button class="md:hidden text-2xl text-slate-700 p-2 focus:outline-none" onclick="toggleMobileMenu()" aria-label="القائمة">
+                    <i class="fa-solid fa-bars-staggered" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل الكاملة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full right-0 shadow-2xl z-50">
+            <div class="p-4 flex flex-col gap-1">
+            <a href="index.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition flex items-center gap-2">الرئيسية</a>
+            <a href="Patient_page.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition flex items-center gap-2">المريض</a>
+            <a href="search.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition flex items-center gap-2">البحث عن متبرع</a>
+            <a href="terms.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition flex items-center gap-2">شروط التبرع</a>
+            <a href="benefits.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition flex items-center gap-2">فوائد التبرع</a>
+            <a href="risks.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition flex items-center gap-2">موانع التبرع</a>
+            <a href="contact.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition flex items-center gap-2">للتواصل معنا</a>
+            <hr class="my-2 border-slate-100">
+            <a href="login.html" class="p-3 font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 rounded-xl transition text-center">
+                <i class="fa-solid fa-right-to-bracket ml-2"></i>تسجيل الدخول
+            </a>
+            <a href="#" onclick="window._goRegisterDonor();return false;" class="p-3 bg-red-600 text-white text-center rounded-xl font-bold hover:bg-red-700 transition shadow-md">
+                <i class="fa-solid fa-user-plus ml-2"></i>سجل كمتبرع
+            </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 min-h-screen">
+        <header class="relative min-h-[80vh] flex items-center bg-slate-900 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=1920" class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <div class="container mx-auto px-6 z-10 text-center md:text-right">
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-6">تبرعك <span class="text-red-500">حياة</span> لغيرك</h1>
+                <p class="text-xl text-slate-300 mb-10 max-w-2xl">أول منصة مصرية متكاملة لربط المتبرعين بالمرضى بأمان وسرعة.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="register.html" class="bg-red-600 text-white px-10 py-4 rounded-full font-bold text-lg shadow-glow text-center">ابدأ الآن كمتبرع</a>
+                    <a href="search.html" class="bg-white/10 text-white px-10 py-4 rounded-full font-bold text-lg backdrop-blur-md border border-white/20 text-center">ابحث عن متبرع</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="relative py-20 overflow-hidden bg-white">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2 text-right animate__animated animate__fadeInRight">
+                        <span class="bg-red-100 text-red-600 px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">عمل خير .. ينقذ حياة</span>
+                        <h2 class="text-4xl lg:text-5xl font-black text-slate-900 mb-6 leading-tight">
+                            خليك سبب في <span class="text-red-600 underline decoration-red-200">رجوع ضحكة</span> لمريض محتاج
+                        </h2>
+                        <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                            هدفنا بسيط.. نوصل المتبرع بالمحتاج بأسرع وقت. التبرع بالدم مش بس إجراء طبي، ده أسمى معاني الإنسانية. سجل بياناتك وخليك دايمًا جاهز للمساعدة، لأن كل ثانية بتفرق في حياة غيرك.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 mb-8">
+                            <div class="text-center p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <div class="text-2xl font-bold text-red-600 tracking-tight" id="stat-donors">٠</div>
+                                <div class="text-xs text-slate-500 font-bold">بطل شارك معانا</div>
+                            </div>
+                            <div class="text-center p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <div class="text-2xl font-bold text-red-600 tracking-tight" id="stat-approved">٠</div>
+                                <div class="text-xs text-slate-500 font-bold">أمل رجع لأسرة</div>
+                            </div>
+                            <div class="text-center p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                <div class="text-2xl font-bold text-red-600 tracking-tight" id="stat-hospitals">٠</div>
+                                <div class="text-xs text-slate-500 font-bold">مستشفى شريك</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 animate__animated animate__fadeInLeft">
+                        <div class="relative group">
+                            <div class="absolute -inset-4 bg-gradient-to-r from-orange-400 to-red-500 rounded-[2rem] blur-2xl opacity-10 group-hover:opacity-20 transition duration-500"></div>
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?q=80&w=1000&auto=format&fit=crop" alt="Humanity and Help" class="rounded-[2rem] shadow-2xl w-full h-[450px] object-cover transform transition duration-700 group-hover:scale-[1.02]">
+                                <div class="absolute -bottom-6 -right-6 md:right-10 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-xl border border-white/50 animate-float hidden md:block">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-red-500 rounded-2xl flex items-center justify-center text-white shadow-lg">
+                                            <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-xs text-slate-500 font-bold">مبادرة</p>
+                                            <p class="text-lg font-black text-slate-800">نبض واحد</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute -top-6 -left-6 bg-red-600 text-white px-6 py-3 rounded-2xl shadow-xl transform -rotate-6 hidden md:block">
+                                    <p class="text-sm font-bold">تطوعك حياة <i class="fa-solid fa-star ml-1"></i></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Activity Feed -->
+        <section class="py-14 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center gap-2 bg-red-100 text-red-600 px-4 py-1 rounded-full text-sm font-bold mb-3">
+                        <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> نبض حي
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">آخر النشاطات على المنصة</h2>
+                </div>
+                <div id="liveActivityFeed" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto"></div>
+                <div id="liveRecentDonors" class="mt-8 max-w-5xl mx-auto"></div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-slate-50 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none">
+                <i class="fa-solid fa-droplet text-red-600 text-9xl absolute -top-10 -right-10 rotate-12"></i>
+                <i class="fa-solid fa-droplet text-red-600 text-9xl absolute bottom-20 -left-10 -rotate-12"></i>
+            </div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-16 animate__animated animate__fadeInUp">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">بخطوات بسيطة.. تقدر تنقذ روح</h2>
+                    <p class="text-slate-500 max-w-xl mx-auto">الموضوع مش هياخد منك دقايق، بس هيفرق كتير في حياة غيرك. شوف تقدر تساعد إزاي:</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <a href="register.html" class="step-card group cursor-pointer text-center p-8 bg-white rounded-[2.5rem] shadow-sm hover:shadow-card transition-all duration-500 relative animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="w-20 h-20 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl group-hover:bg-red-600 group-hover:text-white transition-colors duration-500 shadow-inner">
+                            <i class="fa-solid fa-user-pen"></i>
+                        </div>
+                        <div class="absolute top-6 left-6 text-5xl font-black text-slate-100 group-hover:text-red-50 transition-colors">01</div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">سجل بياناتك</h3>
+                        <p class="text-slate-500 leading-relaxed">دخل بياناتك وفصيلة دمك عشان نضمك لقايمة الأبطال اللي مستعدين للمساعدة.</p>
+                    </a>
+                    <a href="search.html" class="step-card group cursor-pointer text-center p-8 bg-white rounded-[2.5rem] shadow-sm hover:shadow-card transition-all duration-500 relative animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                        <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl group-hover:bg-blue-600 group-hover:text-white transition-colors duration-500 shadow-inner">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <div class="absolute top-6 left-6 text-5xl font-black text-slate-100 group-hover:text-blue-50 transition-colors">02</div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">البحث الذكي</h3>
+                        <p class="text-slate-500 leading-relaxed">أي حد محتاج فصيلة معينة في منطقة قريبة منك هيقدر يوصلك ويطلب مساعدتك.</p>
+                    </a>
+                    <a href="user-dashboard.html" class="step-card group cursor-pointer text-center p-8 bg-white rounded-[2.5rem] shadow-sm hover:shadow-card transition-all duration-500 relative animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
+                        <div class="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-500 shadow-inner">
+                            <i class="fa-solid fa-handshake-angle"></i>
+                        </div>
+                        <div class="absolute top-6 left-6 text-5xl font-black text-slate-100 group-hover:text-emerald-50 transition-colors">03</div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">تواصل وأنقذ</h3>
+                        <p class="text-slate-500 leading-relaxed">هيوصلك إشعار بالطلب، وبكل بساطة تقدر تتواصل وتتبرع وتكون سبب في نجاة إنسان.</p>
+                    </a>
+                </div>
+                <div class="mt-16 text-center animate__animated animate__zoomIn">
+                    <a href="register.html" class="group relative px-12 py-4 bg-slate-900 text-white font-bold rounded-2xl shadow-xl overflow-hidden inline-block">
+                        <span class="relative z-10">ابدأ رحلة الخير دلوقتي</span>
+                        <div class="absolute inset-0 bg-red-600 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Blood Type Compatibility Chart ===== -->
+        <section class="py-20 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);">
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-10" style="background:radial-gradient(circle, #ef4444, transparent)"></div>
+                <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-10" style="background:radial-gradient(circle, #7c3aed, transparent)"></div>
+            </div>
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center mb-12">
+                    <span class="inline-flex items-center gap-2 bg-red-500/20 text-red-400 border border-red-500/30 px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+                        <i class="fa-solid fa-droplet text-xs"></i> جدول التوافق الدموي
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-black text-white mb-3">من يمكنه التبرع لمن؟</h2>
+                    <p class="text-slate-400 max-w-xl mx-auto">تعرّف على توافق فصائل الدم — من هو المتبرع الشامل ومن هو المستقبِل الشامل</p>
+                </div>
+
+                <!-- Universal Donor/Recipient Badges -->
+                <div class="flex flex-wrap justify-center gap-4 mb-10">
+                    <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-5 py-3">
+                        <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white font-black text-sm">O-</div>
+                        <div class="text-right">
+                            <p class="text-white font-bold text-sm">المتبرع الشامل</p>
+                            <p class="text-slate-400 text-xs">يتبرع لجميع الفصائل</p>
+                        </div>
+                        <i class="fa-solid fa-crown text-amber-400 text-lg mr-2"></i>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-5 py-3">
+                        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-black text-sm">AB+</div>
+                        <div class="text-right">
+                            <p class="text-white font-bold text-sm">المستقبِل الشامل</p>
+                            <p class="text-slate-400 text-xs">يستقبل من جميع الفصائل</p>
+                        </div>
+                        <i class="fa-solid fa-star text-amber-400 text-lg mr-2"></i>
+                    </div>
+                    <div class="flex items-center gap-3 bg-amber-500/10 border border-amber-500/30 rounded-2xl px-5 py-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-full flex items-center justify-center text-white font-black text-xs leading-tight text-center">RH<br>Null</div>
+                        <div class="text-right">
+                            <p class="text-amber-300 font-bold text-sm">الدم الذهبي</p>
+                            <p class="text-slate-400 text-xs">يتبرع للجميع — يستقبل من نفسه فقط</p>
+                        </div>
+                        <i class="fa-solid fa-gem text-amber-400 text-lg mr-2"></i>
+                    </div>
+                </div>
+
+                <!-- Compatibility Grid -->
+                <div class="overflow-x-auto">
+                    <div class="inline-block min-w-full">
+                        <div class="mb-3 text-center">
+                            <span class="text-slate-400 text-xs font-bold"><i class="fa-solid fa-arrow-left ml-1"></i>المستقبِل (من يحتاج التبرع)</span>
+                        </div>
+                        <table id="compatTable" class="mx-auto border-collapse text-center" style="direction:ltr">
+                            <thead>
+                                <tr>
+                                    <th class="w-16 h-12 text-slate-400 text-xs font-bold pb-2 pr-2" style="direction:rtl">
+                                        <span class="block text-[10px] leading-tight">المتبرع<br>↓</span>
+                                    </th>
+                                    <th class="w-12 h-12 text-sm font-black text-red-400 pb-2">O-</th>
+                                    <th class="w-12 h-12 text-sm font-black text-red-400 pb-2">O+</th>
+                                    <th class="w-12 h-12 text-sm font-black text-blue-400 pb-2">A-</th>
+                                    <th class="w-12 h-12 text-sm font-black text-blue-400 pb-2">A+</th>
+                                    <th class="w-12 h-12 text-sm font-black text-amber-400 pb-2">B-</th>
+                                    <th class="w-12 h-12 text-sm font-black text-amber-400 pb-2">B+</th>
+                                    <th class="w-12 h-12 text-sm font-black text-purple-400 pb-2">AB-</th>
+                                    <th class="w-12 h-12 text-sm font-black text-purple-400 pb-2">AB+</th>
+                                    <th class="w-14 h-12 text-xs font-black text-amber-300 pb-2 leading-tight">RH<br>Null</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compatBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Legend -->
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <div class="flex items-center gap-2"><div class="w-7 h-7 bg-emerald-500/15 border border-emerald-500/30 rounded-lg flex items-center justify-center"><i class="fa-solid fa-check text-emerald-400 text-xs"></i></div><span class="text-slate-400 text-xs">متوافق</span></div>
+                    <div class="flex items-center gap-2"><div class="w-7 h-7 bg-sky-500/20 border border-sky-500/40 rounded-lg flex items-center justify-center"><i class="fa-solid fa-star text-sky-400 text-xs"></i></div><span class="text-slate-400 text-xs">متبرع / مستقبِل شامل</span></div>
+                    <div class="flex items-center gap-2"><div class="w-7 h-7 bg-amber-400/20 border border-amber-400/50 rounded-lg flex items-center justify-center"><i class="fa-solid fa-gem text-amber-400 text-xs"></i></div><span class="text-amber-300 text-xs">الدم الذهبي RH Null</span></div>
+                    <div class="flex items-center gap-2"><div class="w-7 h-7 bg-white/3 border border-white/5 rounded-lg flex items-center justify-center"><i class="fa-solid fa-xmark text-slate-600 text-xs"></i></div><span class="text-slate-400 text-xs">غير متوافق</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Testimonials ===== -->
+        <section class="py-20 bg-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 via-purple-500 to-blue-500"></div>
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-14">
+                    <span class="inline-flex items-center gap-2 bg-red-50 text-red-600 border border-red-100 px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+                        <i class="fa-solid fa-heart text-xs"></i> قصص حقيقية
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-3">أصوات أنقذناهم معاً</h2>
+                    <p class="text-slate-500 max-w-xl mx-auto">كل تبرع وراءه قصة — اقرأ كيف غيّرت قطرة دم حياة إنسان</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <!-- Card 1 -->
+                    <div class="relative rounded-[2rem] overflow-hidden group" style="background: linear-gradient(135deg,#fff1f2,#fff)">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-400 to-rose-600"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                            </div>
+                            <i class="fa-solid fa-quote-right text-red-100 text-5xl absolute top-4 left-4"></i>
+                            <p class="text-slate-700 font-bold leading-relaxed mb-6 relative z-10">"ابني كان في غرفة العمليات وكل المستشفيات قالتلنا مفيش دم. في أقل من ساعة المنصة لاقتلنا ٣ متبرعين. ربنا يكرمكم."</p>
+                            <div class="flex items-center gap-3 border-t border-red-100 pt-4">
+                                <div class="w-10 h-10 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center text-white font-black text-sm flex-shrink-0">أم</div>
+                                <div>
+                                    <p class="font-black text-slate-800 text-sm">أم أ★★★</p>
+                                    <p class="text-xs text-slate-400">القاهرة — يناير ٢٠٢٦</p>
+                                </div>
+                                <span class="mr-auto text-xs font-black bg-red-100 text-red-600 px-2 py-0.5 rounded-full">A+</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="relative rounded-[2rem] overflow-hidden group" style="background: linear-gradient(135deg,#eff6ff,#fff)">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 to-indigo-600"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                            </div>
+                            <i class="fa-solid fa-quote-right text-blue-100 text-5xl absolute top-4 left-4"></i>
+                            <p class="text-slate-700 font-bold leading-relaxed mb-6 relative z-10">"تسجلت كمتبرع وجه طلب من مستشفى جامعة المنصورة. حسيت إني بعمل حاجة تستاهل. التجربة دي غيّرت نظرتي للحياة."</p>
+                            <div class="flex items-center gap-3 border-t border-blue-100 pt-4">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-black text-sm flex-shrink-0">م★</div>
+                                <div>
+                                    <p class="font-black text-slate-800 text-sm">م★★★ إ★★★</p>
+                                    <p class="text-xs text-slate-400">المنصورة — مارس ٢٠٢٦</p>
+                                </div>
+                                <span class="mr-auto text-xs font-black bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full">O-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="relative rounded-[2rem] overflow-hidden group" style="background: linear-gradient(135deg,#f0fdf4,#fff)">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-600"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                                <i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                            </div>
+                            <i class="fa-solid fa-quote-right text-emerald-100 text-5xl absolute top-4 left-4"></i>
+                            <p class="text-slate-700 font-bold leading-relaxed mb-6 relative z-10">"أختي محتاجة فصيلة نادرة B- بعد عملية. المنصة وصّلتنا بمتبرع من الإسكندرية في نفس اليوم. شكراً من قلبنا."</p>
+                            <div class="flex items-center gap-3 border-t border-emerald-100 pt-4">
+                                <div class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-full flex items-center justify-center text-white font-black text-sm flex-shrink-0">ه★</div>
+                                <div>
+                                    <p class="font-black text-slate-800 text-sm">ه★★★ ر★★★</p>
+                                    <p class="text-xs text-slate-400">الإسكندرية — أبريل ٢٠٢٦</p>
+                                </div>
+                                <span class="mr-auto text-xs font-black bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded-full">B-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="mt-14 text-center">
+                    <a href="register.html" class="inline-flex items-center gap-3 bg-gradient-to-r from-red-600 to-rose-600 text-white font-black px-10 py-4 rounded-2xl shadow-lg hover:shadow-xl hover:from-red-700 hover:to-rose-700 transition-all duration-300 text-base group">
+                        <i class="fa-solid fa-heart-pulse group-hover:animate-bounce"></i>
+                        كن سبباً في قصة نجاح جديدة
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 container mx-auto px-6 grid md:grid-cols-3 gap-8 text-center">
+            <a href="terms.html" class="bg-white p-8 rounded-3xl shadow-card cursor-pointer block">
+                <div class="w-16 h-16 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl hover:bg-red-600 hover:text-white transition"><i class="fa-solid fa-list-check"></i></div>
+                <h3 class="text-xl font-bold mb-2">شروط التبرع</h3>
+                <p class="text-slate-500">تعرف على المتطلبات الصحية الأساسية قبل البدء.</p>
+            </a>
+            <a href="benefits.html" class="bg-white p-8 rounded-3xl shadow-card cursor-pointer block">
+                <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl hover:bg-blue-600 hover:text-white transition"><i class="fa-solid fa-notes-medical"></i></div>
+                <h3 class="text-xl font-bold mb-2">فوائد التبرع</h3>
+                <p class="text-slate-500">اكتشف كيف يجدد التبرع صحتك الجسدية والنفسية.</p>
+            </a>
+            <a href="risks.html" class="bg-white p-8 rounded-3xl shadow-card cursor-pointer block">
+                <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl hover:bg-orange-600 hover:text-white transition"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3 class="text-xl font-bold mb-2">موانع التبرع</h3>
+                <p class="text-slate-500">حالات طبية تمنعك من التبرع مؤقتاً أو دائماً.</p>
+            </a>
+        </section>
+    </main>
+
+        <footer class="bg-slate-950 text-white mt-auto relative overflow-hidden">
+        <div class="w-full overflow-hidden leading-none" style="background:#f8fafc">
+            <svg viewBox="0 0 1200 56" preserveAspectRatio="none" class="w-full" style="height:40px;display:block;fill:#020617"><path d="M0,0 C200,56 500,56 700,28 C900,0 1050,56 1200,28 L1200,56 L0,56 Z"/></svg>
+        </div>
+        <div class="container mx-auto px-6 pt-12 pb-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10 text-right">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4 justify-end">
+                        <div class="text-right">
+                            <h2 class="text-lg font-black text-white">بنك الدم المصري</h2>
+                            <p class="text-red-400 text-[10px] font-bold tracking-wider uppercase">حياة جديدة لكل قطرة</p>
+                        </div>
+                        <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <i class="fa-solid fa-droplet text-white text-base"></i>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">مشروع تخرج يهدف لإنقاذ الأرواح وربط المتبرعين بالمرضى في مصر بأسرع وأأمن طريقة ممكنة.</p>
+                    <div class="flex gap-2 justify-end">
+                        <a href="#" class="w-8 h-8 bg-slate-800 hover:bg-blue-600 rounded-lg flex items-center justify-center transition text-xs"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 bg-slate-800 hover:bg-sky-500 rounded-lg flex items-center justify-center transition text-xs"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 bg-slate-800 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 rounded-lg flex items-center justify-center transition text-xs"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 bg-slate-800 hover:bg-green-600 rounded-lg flex items-center justify-center transition text-xs"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="w-8 h-8 bg-slate-800 hover:bg-red-600 rounded-lg flex items-center justify-center transition text-xs"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-black text-white mb-4 pb-2 border-b border-slate-800 flex items-center gap-2 justify-end">روابط سريعة <i class="fa-solid fa-link text-red-500 text-[10px]"></i></h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>الصفحة الرئيسية</span><i class="fa-solid fa-house text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li><a href="register.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>سجل كمتبرع</span><i class="fa-solid fa-user-plus text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li><a href="search.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>البحث عن متبرع</span><i class="fa-solid fa-magnifying-glass text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li><a href="Patient_page.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>طلب دم للمريض</span><i class="fa-solid fa-bed-pulse text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li><a href="login.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>تسجيل الدخول</span><i class="fa-solid fa-right-to-bracket text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li><a href="admin-map.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>خريطة المتبرعين</span><i class="fa-solid fa-map-location-dot text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-black text-white mb-4 pb-2 border-b border-slate-800 flex items-center gap-2 justify-end">المعلومات الطبية <i class="fa-solid fa-stethoscope text-red-500 text-[10px]"></i></h3>
+                    <ul class="space-y-2">
+                        <li><a href="terms.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>شروط التبرع بالدم</span><i class="fa-solid fa-list-check text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li><a href="benefits.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>فوائد التبرع الصحية</span><i class="fa-solid fa-heart-pulse text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li><a href="risks.html" class="text-slate-400 hover:text-white text-xs flex items-center gap-2 justify-end transition group"><span>موانع التبرع</span><i class="fa-solid fa-triangle-exclamation text-[10px] text-slate-700 group-hover:text-red-400 transition w-4 text-center"></i></a></li>
+                        <li class="pt-2 border-t border-slate-800/60">
+                            <div class="flex items-center gap-2 justify-end">
+                                <span class="text-slate-500 text-[10px]">الدم الذهبي RH Null</span>
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 bg-amber-500/20 text-amber-400 rounded-full">نادر</span>
+                                <i class="fa-solid fa-gem text-[10px] text-amber-400 w-4 text-center"></i>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-4 pt-3 border-t border-slate-800/60">
+                        <p class="text-slate-500 text-[10px] mb-2 text-right font-bold">فصائل الدم المدعومة:</p>
+                        <div class="flex flex-wrap gap-1 justify-end">
+                            <span class="text-[9px] font-black px-1.5 py-0.5 bg-red-500/20 text-red-400 rounded">O±</span>
+                            <span class="text-[9px] font-black px-1.5 py-0.5 bg-blue-500/20 text-blue-400 rounded">A±</span>
+                            <span class="text-[9px] font-black px-1.5 py-0.5 bg-amber-500/20 text-amber-400 rounded">B±</span>
+                            <span class="text-[9px] font-black px-1.5 py-0.5 bg-purple-500/20 text-purple-400 rounded">AB±</span>
+                            <span class="text-[9px] font-black px-1.5 py-0.5 bg-amber-400/20 text-amber-300 rounded">RH Null</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xs font-black text-white mb-4 pb-2 border-b border-slate-800 flex items-center gap-2 justify-end">تواصل معنا <i class="fa-solid fa-headset text-red-500 text-[10px]"></i></h3>
+                    <div class="space-y-3">
+                        <a href="tel:19999" class="flex items-center gap-2 justify-end group">
+                            <div class="text-right">
+                                <p class="text-white text-sm font-black group-hover:text-red-400 transition">19999</p>
+                                <p class="text-slate-500 text-[10px]">الخط الساخن — 24 ساعة</p>
+                            </div>
+                            <div class="w-8 h-8 bg-red-600/20 border border-red-600/30 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-red-600 transition">
+                                <i class="fa-solid fa-phone text-red-400 group-hover:text-white text-xs transition"></i>
+                            </div>
+                        </a>
+                        <a href="mailto:support@bloodbank.eg" class="flex items-center gap-2 justify-end group">
+                            <div class="text-right">
+                                <p class="text-white text-xs font-bold group-hover:text-red-400 transition">support@bloodbank.eg</p>
+                                <p class="text-slate-500 text-[10px]">البريد الإلكتروني</p>
+                            </div>
+                            <div class="w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-red-600 transition">
+                                <i class="fa-solid fa-envelope text-slate-400 group-hover:text-white text-xs transition"></i>
+                            </div>
+                        </a>
+                        <div class="flex items-center gap-2 justify-end">
+                            <div class="text-right">
+                                <p class="text-white text-xs font-bold">مصر الجديدة، القاهرة</p>
+                                <p class="text-slate-500 text-[10px]">شارع العروبة</p>
+                            </div>
+                            <div class="w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-slate-400 text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-red-600/10 border border-red-600/20 rounded-xl p-3 text-center">
+                        <p class="text-red-400 text-[10px] font-bold mb-0.5"><i class="fa-solid fa-circle-exclamation ml-1 animate-pulse"></i>حالة طارئة؟ اتصل الآن</p>
+                        <p class="text-white text-xl font-black tracking-widest">19999</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 py-5 mb-4">
+                <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto text-center">
+                    <div>
+                        <p class="text-xl font-black text-red-500" id="footer-stat-donors">—</p>
+                        <p class="text-slate-500 text-[10px] mt-0.5">متبرع مسجّل</p>
+                    </div>
+                    <div>
+                        <p class="text-xl font-black text-red-500" id="footer-stat-lives">—</p>
+                        <p class="text-slate-500 text-[10px] mt-0.5">روح أنقذناها</p>
+                    </div>
+                    <div>
+                        <p class="text-xl font-black text-red-500" id="footer-stat-hospitals">—</p>
+                        <p class="text-slate-500 text-[10px] mt-0.5">مستشفى شريك</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-slate-600 text-[10px]">جميع الحقوق محفوظة &copy; 2026 — بنك الدم المصري</p>
+                <div class="flex items-center gap-2">
+                    <span class="flex items-center gap-1.5 bg-slate-800/60 px-2.5 py-1 rounded-full text-[10px] text-slate-400"><i class="fa-solid fa-graduation-cap text-red-400 text-[9px]"></i> مشروع تخرج</span>
+                    <span class="flex items-center gap-1.5 bg-slate-800/60 px-2.5 py-1 rounded-full text-[10px] text-slate-400"><i class="fa-solid fa-heart text-red-500 text-[9px] animate-pulse"></i> صُنع بحب في مصر</span>
+                    <span class="flex items-center gap-1.5 bg-slate-800/60 px-2.5 py-1 rounded-full text-[10px] text-slate-400"><i class="fa-solid fa-shield-halved text-emerald-500 text-[9px]"></i> بيانات آمنة</span>
+                </div>
+            </div>
+        </div>
+        <script>
+        (function(){
+            function _g(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+            var donors=_g('bloodBank_donors',[]);var hospitals=_g('bloodBank_hospitals',[]);
+            var requests=_g('bloodBank_bloodRequests',[]);var patients=_g('bloodBank_patients',[]);
+            var approved=donors.filter(function(d){return d.adminStatus==='approved';}).length;
+            var approvedReqs=requests.filter(function(r){return r.status==='approved';}).length+patients.filter(function(p){return p.status==='approved';}).length;
+            var base=approved>5?320:0; var livesBase=approvedReqs>2?approvedReqs*2:6;
+            function ar(n){return n.toLocaleString('ar-EG');}
+            var eD=document.getElementById('footer-stat-donors');
+            var eL=document.getElementById('footer-stat-lives');
+            var eH=document.getElementById('footer-stat-hospitals');
+            if(eD)eD.textContent=ar(approved+base)+'+';
+            if(eL)eL.textContent=ar(approvedReqs*3+livesBase)+'+';
+            if(eH)eH.textContent=ar(hospitals.length);
+        })();
+        </script>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- First Visit Welcome Modal -->
+    <div id="firstVisitModal" class="fixed inset-0 z-[200] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-[2.5rem] p-8 max-w-md w-full mx-4 text-center shadow-2xl animate__animated animate__zoomIn relative">
+            <button onclick="closeFirstVisitModal()" class="absolute top-4 left-4 w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-slate-600"></i>
+            </button>
+            <div class="w-24 h-24 bg-gradient-to-br from-red-500 via-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-6 shadow-glow-red">
+                <i class="fa-solid fa-heart-pulse text-4xl text-white"></i>
+            </div>
+            <h3 class="text-2xl font-black text-slate-900 mb-2">مرحباً بك في بنك الدم!</h3>
+            <p class="text-slate-500 mb-6">انضم إلينا لإنقاذ الأرواح. سجل الآن للوصول إلى جميع الخدمات.</p>
+            
+            <div class="space-y-3">
+                <a href="login.html" class="block w-full bg-gradient-to-r from-red-600 to-red-700 text-white font-bold py-3 rounded-xl hover:from-red-700 hover:to-red-800 transition shadow-lg">
+                    <i class="fa-solid fa-right-to-bracket ml-2"></i> تسجيل الدخول
+                </a>
+                <a href="signup.html" class="block w-full bg-slate-100 text-slate-700 font-bold py-3 rounded-xl hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-user-plus ml-2"></i> إنشاء حساب جديد
+                </a>
+                <a href="hospital-register.html" class="block w-full bg-blue-50 text-blue-700 font-bold py-3 rounded-xl hover:bg-blue-100 transition">
+                    <i class="fa-solid fa-hospital ml-2"></i> تسجيل كمستشفى
+                </a>
+            </div>
+            <button onclick="closeFirstVisitModal()" class="mt-4 text-slate-400 text-sm hover:text-slate-600 transition">
+                تخطي والمتابعة كزائر
+            </button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+
+    <script>
+    (function _indexLive() {
+        function _get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e) { return d; } }
+        var BT_COLOR = { 'A+':'bg-red-100 text-red-700','A-':'bg-red-100 text-red-700','B+':'bg-blue-100 text-blue-700','B-':'bg-blue-100 text-blue-700','AB+':'bg-purple-100 text-purple-700','AB-':'bg-purple-100 text-purple-700','O+':'bg-emerald-100 text-emerald-700','O-':'bg-emerald-100 text-emerald-700','RH Null':'bg-amber-100 text-amber-700' };
+        var ACT_META = {
+            'donor':          { icon:'fa-heart-pulse',  bg:'bg-emerald-50',  ring:'border-emerald-200', badge:'bg-emerald-100 text-emerald-700', label:'متبرع جديد' },
+            'bloodRequest':   { icon:'fa-droplet',      bg:'bg-red-50',      ring:'border-red-200',     badge:'bg-red-100 text-red-700',         label:'طلب تبرع' },
+            'blood_approved': { icon:'fa-calendar-check',bg:'bg-sky-50',     ring:'border-sky-200',     badge:'bg-sky-100 text-sky-700',          label:'موافقة' },
+            'patient':        { icon:'fa-bed-pulse',    bg:'bg-purple-50',   ring:'border-purple-200',  badge:'bg-purple-100 text-purple-700',    label:'طلب مريض' },
+            'patient_approved':{ icon:'fa-check-circle',bg:'bg-teal-50',     ring:'border-teal-200',    badge:'bg-teal-100 text-teal-700',        label:'موافقة مريض' },
+        };
+
+        function _animateCount(el, target, suffix) {
+            var base = target > 5 ? Math.floor(target * 320) : 0;
+            var total = base + target;
+            var start = 0; var dur = 1400; var t0 = null;
+            function step(ts) {
+                if (!t0) t0 = ts;
+                var p = Math.min((ts-t0)/dur, 1);
+                var ease = 1 - Math.pow(1-p, 3);
+                var cur = Math.floor(ease * total);
+                el.textContent = (cur + (suffix||'')).toLocaleString('ar-EG');
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = (total + (suffix||'')).toLocaleString('ar-EG');
+            }
+            requestAnimationFrame(step);
+        }
+
+        function _maskName(name) {
+            if (!name) return '***';
+            var parts = (name + '').trim().split(' ');
+            return parts.map(function(p) {
+                if (p.length <= 1) return p;
+                return p[0] + '★★★';
+            }).join(' ');
+        }
+
+        function _maskDesc(desc) {
+            if (!desc) return desc;
+            return desc.replace(/:\s+([^\s(]+(?:\s+[^\s(]+)*)\s+\(/, function(match, name, offset, str) {
+                return ': ' + _maskName(name) + ' (';
+            });
+        }
+
+        function _render() {
+            var donors    = _get('bloodBank_donors',   []);
+            var hospitals = _get('bloodBank_hospitals', []);
+            var requests  = _get('bloodBank_bloodRequests', []);
+            var patients  = _get('bloodBank_patients', []);
+            var log       = _get('bloodBank_activityLog', []);
+
+            var approvedDonors = donors.filter(function(d){ return d.adminStatus === 'approved'; }).length;
+            var approvedReqs   = requests.filter(function(r){ return r.status === 'approved'; }).length
+                               + patients.filter(function(p){ return p.status === 'approved'; }).length;
+
+            var elD = document.getElementById('stat-donors');
+            var elA = document.getElementById('stat-approved');
+            var elH = document.getElementById('stat-hospitals');
+            if (elD) _animateCount(elD, approvedDonors, '+');
+            if (elA) _animateCount(elA, approvedReqs,   '+');
+            if (elH) _animateCount(elH, hospitals.length, '');
+
+            // Activity feed (last 6 logs)
+            var feed = document.getElementById('liveActivityFeed');
+            if (feed && log.length) {
+                feed.innerHTML = log.slice(0, 6).map(function(item) {
+                    var m = ACT_META[item.type] || ACT_META['bloodRequest'];
+                    var ago = item.timestamp ? _timeAgo(item.timestamp) : (item.time || '');
+                    return '<div class="bg-white rounded-2xl border ' + m.ring + ' p-4 flex items-start gap-3 shadow-sm hover:shadow-md transition animate__animated animate__fadeInUp">' +
+                        '<div class="w-10 h-10 ' + m.bg + ' rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">' +
+                        '<i class="fa-solid ' + m.icon + ' text-sm ' + m.badge.split(' ')[1] + '"></i></div>' +
+                        '<div class="flex-1 min-w-0">' +
+                        '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + m.badge + ' mb-1 inline-block">' + m.label + '</span>' +
+                        '<p class="text-sm text-slate-700 font-bold leading-snug">' + _maskDesc(item.description) + '</p>' +
+                        '<p class="text-xs text-slate-400 mt-1"><i class="fa-regular fa-clock ml-1"></i>' + ago + '</p>' +
+                        '</div></div>';
+                }).join('');
+            }
+
+            // Recent donors ticker
+            var recent = donors.filter(function(d){ return d.adminStatus==='approved'; })
+                               .sort(function(a,b){ return (b.registeredAt||0)-(a.registeredAt||0); })
+                               .slice(0, 6);
+            var rd = document.getElementById('liveRecentDonors');
+            if (rd && recent.length) {
+                rd.innerHTML = '<p class="text-center text-sm font-bold text-slate-500 mb-4">أحدث المتبرعين المنضمين</p>' +
+                    '<div class="flex flex-wrap justify-center gap-3">' +
+                    recent.map(function(d) {
+                        var btc = BT_COLOR[d.bloodType] || 'bg-slate-100 text-slate-700';
+                        var initials = (d.fullName||'').split(' ').slice(0,2).map(function(w){ return w[0]; }).join('');
+                        return '<div class="flex items-center gap-2 bg-white border border-slate-100 rounded-2xl px-4 py-2.5 shadow-sm">' +
+                            '<div class="w-8 h-8 bg-gradient-to-br from-red-400 to-red-600 text-white rounded-full flex items-center justify-center text-xs font-black">' + initials + '</div>' +
+                            '<div class="text-right"><p class="text-sm font-bold text-slate-700">' + _maskName(d.fullName) + '</p>' +
+                            '<p class="text-xs text-slate-400">' + (d.governorate||d.city||'') + '</p></div>' +
+                            '<span class="text-xs font-black px-2 py-0.5 rounded-full ' + btc + '">' + d.bloodType + '</span></div>';
+                    }).join('') + '</div>';
+            }
+        }
+
+        function _timeAgo(ts) {
+            var diff = Math.floor((Date.now() - ts) / 1000);
+            if (diff < 60)  return 'منذ ' + diff + ' ثانية';
+            if (diff < 3600) return 'منذ ' + Math.floor(diff/60) + ' دقيقة';
+            if (diff < 86400) return 'منذ ' + Math.floor(diff/3600) + ' ساعة';
+            return 'منذ ' + Math.floor(diff/86400) + ' يوم';
+        }
+
+        var _lastLogLen = 0;
+        var _lastDonorLen = 0;
+
+        function _renderIfChanged() {
+            var log    = _get('bloodBank_activityLog', []);
+            var donors = _get('bloodBank_donors', []);
+            if (log.length !== _lastLogLen || donors.length !== _lastDonorLen) {
+                _lastLogLen   = log.length;
+                _lastDonorLen = donors.length;
+                _render();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                setTimeout(_render, 120);
+                setInterval(_renderIfChanged, 5000);
+            });
+        } else {
+            setTimeout(_render, 120);
+            setInterval(_renderIfChanged, 5000);
+        }
+    })();
+    </script>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-widget" class="fixed bottom-6 left-6 z-[90]">
+        <button onclick="toggleChatbot()" class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-glow-red flex items-center justify-center text-white text-2xl hover:scale-110 transition transform">
+            <i class="fa-solid fa-robot" id="chatbotIcon"></i>
+        </button>
+        <div id="chatbotPanel" class="hidden absolute bottom-20 left-0 w-80 bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-red-600 to-red-700 p-4 text-white">
+                <h4 class="font-bold"><i class="fa-solid fa-robot ml-2"></i> مساعد بنك الدم</h4>
+                <p class="text-xs text-red-100">أسئلني عن أي شيء!</p>
+            </div>
+            <div id="chatbotMessages" class="h-64 overflow-y-auto p-4 space-y-3 bg-slate-50">
+                <div class="flex gap-2">
+                    <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-slate-700">
+                        مرحباً! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟
+                    </div>
+            </div>
+            <div class="p-3 bg-white border-t border-slate-100 flex gap-2">
+                <input type="text" id="chatbotInput" placeholder="اكتب رسالتك..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none text-sm text-right" onkeypress="if(event.key==='Enter')sendChatbotMessage()">
+                <button onclick="sendChatbotMessage()" class="w-10 h-10 bg-red-600 text-white rounded-xl flex items-center justify-center hover:bg-red-700 transition">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+    </div>
+
+
+    <script>
+        function toggleChatbot() {
+            const panel = document.getElementById('chatbotPanel');
+            const icon = document.getElementById('chatbotIcon');
+            panel.classList.toggle('hidden');
+            icon.className = panel.classList.contains('hidden') ? 'fa-solid fa-robot' : 'fa-solid fa-xmark';
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const container = document.getElementById('chatbotMessages');
+            
+            container.innerHTML += `
+                <div class="flex gap-2 flex-row-reverse">
+                    <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center text-slate-600 shrink-0">
+                        <i class="fa-solid fa-user text-xs"></i>
+                    </div>
+                    <div class="bg-red-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm">
+                        ${msg}
+                    </div>
+            `;
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+
+            setTimeout(() => {
+                const reply = getChatbotReply(msg);
+                container.innerHTML += `
+                    <div class="flex gap-2">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0">
+                            <i class="fa-solid fa-robot text-xs"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-sm text-slate-700">
+                            ${reply}
+                        </div>
+                `;
+                container.scrollTop = container.scrollHeight;
+            }, 600);
+        }
+
+        function getChatbotReply(msg) {
+            const lower = msg.toLowerCase();
+            if (lower.includes('مرحب') || lower.includes('سلام') || lower.includes('هلا')) {
+                return 'أهلاً وسهلاً! 🌟 أنا هنا لمساعدتك في أي استفسار عن التبرع بالدم.';
+            }
+            if (lower.includes('تبرع') || lower.includes('دم')) {
+                return 'التبرع بالدم ينقذ حياة! 💉 يمكنك التسجيل كمتبرع من صفحة "سجل الآن" أو البحث عن متبرعين من صفحة البحث.';
+            }
+            if (lower.includes('فصيلة') || lower.includes('نوع الدم')) {
+                return 'نحن ندعم جميع فصائل الدم: A+, A-, B+, B-, AB+, AB-, O+, O-. يمكنك البحث عن فصيلتك المطلوبة في صفحة البحث.';
+            }
+            if (lower.includes('مستشفى') || lower.includes('مستشفيات')) {
+                return 'يمكن للمستشفيات التسجيل في منصتنا وإدارة مخزون الدم. اذهب إلى "تسجيل مستشفى" لمعرفة المزيد.';
+            }
+            if (lower.includes('شروط') || lower.includes('متطلب')) {
+                return 'شروط التبرع: العمر 18-65، الوزن +50 كجم، وعدم وجود أمراض معدية. راجع صفحة "شروط التبرع" للتفاصيل.';
+            }
+            if (lower.includes('اتصل') || lower.includes('تواصل') || lower.includes('هاتف')) {
+                return 'يمكنك التواصل معنا عبر الخط الساخن: 19999 📞 أو البريد: support@bloodbank.eg';
+            }
+            if (lower.includes('موقع') || lower.includes('عنوان')) {
+                return 'مقرنا: القاهرة - مصر الجديدة - شارع العروبة 📍';
+            }
+            if (lower.includes('ساعات') || lower.includes('مواعيد')) {
+                return 'نحن متواجدون على مدار 24 ساعة، 7 أيام في الأسبوع! ⏰';
+            }
+            if (lower.includes('شكر') || lower.includes('شكراً')) {
+                return 'العفو! 🙏 شكراً لك على اهتمامك بإنقاذ الأرواح.';
+            }
+            return 'شكراً لسؤالك! 🤔 يمكنك زيارة صفحة "تواصل معنا" للمزيد من المساعدة، أو سأحاول مساعدتك بأفضل ما لدي.';
+        }
+    </script>
+
+    <script>
+    (function() {
+        var types = ['O-','O+','A-','A+','B-','B+','AB-','AB+','RH Null'];
+        var colors = { 'O':'text-red-400', 'A':'text-blue-400', 'B':'text-amber-400', 'AB':'text-purple-400' };
+        // canDonate[donor][recipient] = true/false
+        // RH Null (الدم الذهبي): يتبرع للجميع، لكن لا يستقبل إلا من RH Null
+        var canDonate = {
+            'O-':     {'O-':1,'O+':1,'A-':1,'A+':1,'B-':1,'B+':1,'AB-':1,'AB+':1,'RH Null':0},
+            'O+':     {'O-':0,'O+':1,'A-':0,'A+':1,'B-':0,'B+':1,'AB-':0,'AB+':1,'RH Null':0},
+            'A-':     {'O-':0,'O+':0,'A-':1,'A+':1,'B-':0,'B+':0,'AB-':1,'AB+':1,'RH Null':0},
+            'A+':     {'O-':0,'O+':0,'A-':0,'A+':1,'B-':0,'B+':0,'AB-':0,'AB+':1,'RH Null':0},
+            'B-':     {'O-':0,'O+':0,'A-':0,'A+':0,'B-':1,'B+':1,'AB-':1,'AB+':1,'RH Null':0},
+            'B+':     {'O-':0,'O+':0,'A-':0,'A+':0,'B-':0,'B+':1,'AB-':0,'AB+':1,'RH Null':0},
+            'AB-':    {'O-':0,'O+':0,'A-':0,'A+':0,'B-':0,'B+':0,'AB-':1,'AB+':1,'RH Null':0},
+            'AB+':    {'O-':0,'O+':0,'A-':0,'A+':0,'B-':0,'B+':0,'AB-':0,'AB+':1,'RH Null':0},
+            'RH Null':{'O-':1,'O+':1,'A-':1,'A+':1,'B-':1,'B+':1,'AB-':1,'AB+':1,'RH Null':1},
+        };
+        var rowColors = ['text-red-400','text-red-400','text-blue-400','text-blue-400','text-amber-400','text-amber-400','text-purple-400','text-purple-400','text-amber-300'];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var tbody = document.getElementById('compatBody');
+            if (!tbody) return;
+            var html = '';
+            types.forEach(function(donor, ri) {
+                html += '<tr class="compat-row" data-row="'+ri+'">';
+                html += '<td class="text-sm font-black '+rowColors[ri]+' py-1.5 px-3 text-right" style="direction:rtl">'+donor+'</td>';
+                types.forEach(function(recip, ci) {
+                    var ok = canDonate[donor][recip];
+                    var isGolden  = (donor === 'RH Null');
+                    var isSpecial = !isGolden && ((donor === 'O-' && ok) || (recip === 'AB+' && ok));
+                    var cellBg = ok
+                        ? (isGolden  ? 'bg-amber-400/20 border-amber-400/50'
+                         : isSpecial ? 'bg-sky-500/20 border-sky-500/40'
+                                     : 'bg-emerald-500/15 border-emerald-500/30')
+                        : (isGolden  ? 'bg-red-500/10 border-red-500/20'
+                                     : 'bg-white/3 border-white/5');
+                    var icon = ok
+                        ? (isGolden  ? '<i class="fa-solid fa-gem text-amber-400 text-xs"></i>'
+                         : isSpecial ? '<i class="fa-solid fa-star text-sky-400 text-xs"></i>'
+                                     : '<i class="fa-solid fa-check text-emerald-400 text-xs"></i>')
+                        : (isGolden  ? '<i class="fa-solid fa-xmark text-red-500/60 text-xs"></i>'
+                                     : '<i class="fa-solid fa-xmark text-slate-600 text-xs"></i>');
+                    html += '<td class="compat-cell w-12 h-12 p-1" data-col="'+ci+'">';
+                    html += '<div class="w-10 h-10 rounded-xl border '+cellBg+' flex items-center justify-center transition-all duration-200 mx-auto">'+icon+'</div>';
+                    html += '</td>';
+                });
+                html += '</tr>';
+            });
+            tbody.innerHTML = html;
+
+            // Hover highlight
+            tbody.addEventListener('mouseover', function(e) {
+                var cell = e.target.closest('.compat-cell');
+                var row  = e.target.closest('.compat-row');
+                if (!cell && !row) return;
+                var ci = cell ? parseInt(cell.dataset.col) : -1;
+                var ri = row ? parseInt(row.dataset.row) : -1;
+                document.querySelectorAll('.compat-cell div').forEach(function(d) { d.classList.remove('scale-110','brightness-150','ring-2','ring-white/30'); });
+                if (ci >= 0) {
+                    document.querySelectorAll('.compat-cell[data-col="'+ci+'"] div').forEach(function(d) { d.classList.add('ring-2','ring-white/30'); });
+                }
+                if (cell) cell.querySelector('div').classList.add('scale-110','brightness-150');
+            });
+            tbody.addEventListener('mouseleave', function() {
+                document.querySelectorAll('.compat-cell div').forEach(function(d) { d.classList.remove('scale-110','brightness-150','ring-2','ring-white/30'); });
+            });
+        });
+    })();
+    </script>
+
+    <script src="js/shared.js"></script>
+</body>
+</html>
+
+

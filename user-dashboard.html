@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حسابي | بنك الدم المصري</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f3f4f6; }
+        .card { background:#fff; border-radius:1.5rem; box-shadow:0 10px 30px -5px rgba(0,0,0,.08); border:1px solid #f1f5f9; }
+        .sidebar-sticky { position:sticky; top:6rem; }
+        .q-radio label { cursor:pointer; }
+        .q-radio input:checked + label { background:#fee2e2; border-color:#dc2626; color:#b91c1c; }
+        /* Equal-height cards in main grid */
+        #mainGrid .grid.md\:grid-cols-2 > div.card { display: flex; flex-direction: column; }
+        /* Emergency list vertical cards */
+        #emergencyList > div { display: flex; flex-direction: column; gap: 0.25rem; }
+        /* Card content area — fixed height, scrollable, content from top */
+        #myBloodRequests, #myDonorArchive, #myQuestionnaires, #myPatientRequests, #myPatientArchive, #donationHistoryList, #appointmentsList {
+            height: 160px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #fca5a5 #fff1f2;
+        }
+        #myBloodRequests::-webkit-scrollbar, #myDonorArchive::-webkit-scrollbar, #myQuestionnaires::-webkit-scrollbar,
+        #myPatientRequests::-webkit-scrollbar, #myPatientArchive::-webkit-scrollbar { width: 4px; }
+        #myBloodRequests::-webkit-scrollbar-track, #myDonorArchive::-webkit-scrollbar-track,
+        #myQuestionnaires::-webkit-scrollbar-track, #myPatientRequests::-webkit-scrollbar-track,
+        #myPatientArchive::-webkit-scrollbar-track { background: #fff1f2; border-radius: 10px; }
+        #myBloodRequests::-webkit-scrollbar-thumb, #myDonorArchive::-webkit-scrollbar-thumb,
+        #myQuestionnaires::-webkit-scrollbar-thumb, #myPatientRequests::-webkit-scrollbar-thumb,
+        #myPatientArchive::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 10px; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: { 50:'#fff1f2',100:'#ffe4e6',500:'#ef4444',600:'#dc2626',700:'#b91c1c',800:'#991b1b',900:'#7f1d1d'}, dark:'#0f172a'},
+                    fontFamily: { cairo:['Cairo','sans-serif'], tajawal:['Tajawal','sans-serif']},
+                    boxShadow: { 'glow':'0 0 20px rgba(239,68,68,0.5)', 'card':'0 10px 30px -5px rgba(0,0,0,0.1)'}
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full top-0 z-50 glass" id="navbar">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-2 sm:gap-3 cursor-pointer group site-logo flex-shrink-0 min-w-0">
+                    <div class="relative flex-shrink-0">
+                        <img src="logo.svg" alt="بنك الدم المصري" class="logo-img drop-shadow-lg">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="logo-title font-extrabold text-slate-800 leading-none">بنك الدم</h1>
+                        <p class="logo-subtitle text-[10px] text-red-600 font-bold mt-1 tracking-wider uppercase">حياة جديدة لكل قطرة</p>
+                    </div>
+                </a>
+                </a>
+                 <div class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">الرئيسية</a>
+                <a href="Patient_page.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">المريض</a>
+                <a href="search.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">البحث عن متبرع</a>
+                <a href="terms.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">الشروط التبرع</a>
+                <a href="benefits.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">الفوائدالتبرع</a>
+                <a href="risks.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">الموانع التبرع</a>
+                <a href="contact.html" class="nav-item px-3 py-2 rounded-full font-bold text-slate-600 hover:text-red-600 hover:bg-red-50 transition text-sm">للتواصل معنا</a>
+                </div>
+                <div class="hidden md:flex items-center gap-4" id="desktop-auth">
+                    <!-- Notification Bell -->
+                    <div class="relative" id="notifBellWrapper" style="display:none!important">
+                        <button onclick="toggleNotifPanel()" class="relative w-10 h-10 bg-slate-100 hover:bg-red-50 rounded-xl flex items-center justify-center transition" title="الإشعارات">
+                            <i class="fa-solid fa-bell text-slate-600 text-lg"></i>
+                            <span id="notifBellBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white text-[10px] font-black rounded-full flex items-center justify-center"></span>
+                        </button>
+                        <div id="notifPanel" class="hidden absolute left-0 top-14 w-80 bg-white rounded-2xl shadow-2xl border border-slate-100 z-50 overflow-hidden">
+                            <!-- Header -->
+                            <div class="bg-gradient-to-l from-red-600 to-red-700 px-4 py-3 flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-bell text-white text-sm"></i>
+                                    <h4 class="font-bold text-white text-sm">الإشعارات</h4>
+                                    <span id="notifUnreadCount" class="hidden bg-white/20 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full"></span>
+                                </div>
+                                <button onclick="markNotifRead()" class="text-red-200 text-[11px] hover:text-white transition font-bold">قراءة الكل</button>
+                            </div>
+                            <!-- List -->
+                            <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-slate-50"></div>
+                            <!-- Footer -->
+                            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-[10px] text-slate-400"><i class="fa-solid fa-circle-info ml-1"></i>يُرسل إشعار عند كل تحديث</span>
+                                <button onclick="toggleNotifPanel()" class="text-[10px] text-slate-500 hover:text-red-600 font-bold transition">إغلاق</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="md:hidden text-2xl text-slate-700 p-2" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                    
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full left-0 shadow-xl">
+            <div class="p-4 flex flex-col gap-2" id="mobile-auth">
+                <a href="index.html" class="p-3 font-bold text-slate-700">الرئيسية</a>
+                <a href="search.html" class="p-3 font-bold text-slate-700">البحث</a>
+                <a href="terms.html" class="p-3 font-bold text-slate-700">شروط التبرع</a>
+                <a href="Patient_page.html" class="p-3 font-bold text-slate-700">طلب دم (مريض)</a>
+                <a href="user-reports.html" class="p-3 font-bold text-slate-700">التقارير</a>
+                <a href="contact.html" class="p-3 font-bold text-slate-700">للتواصل معنا</a>
+                <a href="user-dashboard.html" class="p-3 font-bold text-red-600">حسابي</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 min-h-screen">
+        <section class="py-10 container mx-auto px-4">
+
+            <!-- Guest Banner (shown when not logged in) -->
+            <div id="guestBanner" class="hidden mb-8 bg-gradient-to-l from-red-50 to-pink-50 border border-red-100 rounded-3xl p-8 text-center">
+                <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-user-lock text-3xl text-red-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">أهلاً بك في بنك الدم المصري</h2>
+                <p class="text-slate-500 mb-6">سجل دخولك أو أنشئ حساباً للاستفادة من جميع الخدمات وتتبع طلباتك</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="login.html" class="bg-red-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-red-700 transition shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
+                    </a>
+                    <a href="register.html" class="bg-slate-800 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-900 transition shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> إنشاء حساب جديد
+                    </a>
+                </div>
+            </div>
+
+            <!-- Logged-in Header -->
+            <div id="loggedHeader" class="hidden flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-red-600 text-white rounded-2xl flex items-center justify-center text-2xl shadow-lg">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold" id="userName">مرحباً</h2>
+                        <p class="text-slate-500 text-sm mt-0.5">فصيلة دمك: <span id="userBloodType" class="text-red-600 font-bold">-</span></p>
+                    </div>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <a href="register.html" class="bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-emerald-700 transition shadow-lg flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-heart-pulse"></i> سجل كمتبرع
+                    </a>
+                    <button onclick="openDonationForm()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-clipboard-list"></i> استمارة طلب التبرع
+                    </button>
+                    <button onclick="openEmergencyModal()" class="bg-red-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-red-700 transition shadow-lg flex items-center gap-2 text-sm animate-pulse">
+                        <i class="fa-solid fa-triangle-exclamation"></i> طلب دم طارئ
+                    </button>
+                    <a href="user-reports.html" class="bg-slate-700 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-slate-800 transition shadow-lg flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-chart-pie"></i> التقارير
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="grid xl:grid-cols-4 lg:grid-cols-3 gap-6" id="mainGrid">
+
+    <!-- ===== SIDEBAR (logged-in only) ===== -->
+    <div id="userSidebar" class="hidden xl:block space-y-5">
+        <div class="card p-6 sidebar-sticky">
+            <!-- Photo -->
+            <div class="text-center mb-5">
+                <div class="relative inline-block">
+                    <div class="w-36 h-36 rounded-full bg-red-50 border-4 border-red-100 flex items-center justify-center mx-auto overflow-hidden shadow-lg">
+                        <i class="fa-solid fa-user text-5xl text-red-300" id="sidebarPhotoIcon"></i>
+                        <img id="sidebarPhotoImg" class="hidden w-full h-full object-cover" alt="صورة المستخدم">
+                    </div>
+                    <label for="photoInput" class="absolute bottom-0 right-0 w-7 h-7 bg-red-600 text-white rounded-full flex items-center justify-center cursor-pointer hover:bg-red-700 transition shadow-lg" title="تغيير الصورة">
+                        <i class="fa-solid fa-camera text-xs"></i>
+                    </label>
+                    <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mt-3" id="sidebarName">-</h3>
+                <span id="sidebarBloodType" class="inline-block mt-2 bg-red-100 text-red-700 px-4 py-1.5 rounded-full font-black text-xl">-</span>
+            </div>
+
+            <!-- Info -->
+            <div class="space-y-2.5 text-sm border-t border-slate-100 pt-4">
+                <div class="flex items-center gap-2 text-slate-600">
+                    <i class="fa-solid fa-phone text-red-400 w-4 text-center shrink-0"></i>
+                    <span id="sidebarPhone" class="truncate">-</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                    <i class="fa-solid fa-location-dot text-red-400 w-4 text-center shrink-0"></i>
+                    <span id="sidebarCity" class="truncate">-</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                    <i class="fa-solid fa-envelope text-red-400 w-4 text-center shrink-0"></i>
+                    <span id="sidebarEmail" class="truncate text-xs">-</span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-600">
+                    <i class="fa-solid fa-calendar text-red-400 w-4 text-center shrink-0"></i>
+                    <span id="sidebarDate" class="text-xs">-</span>
+                </div>
+            </div>
+
+            <!-- Donor Status Badge -->
+            <div id="sidebarDonorStatus" class="mt-4"></div>
+
+            <!-- Actions -->
+            <div class="mt-4 space-y-2">
+                <button onclick="openEditProfileModal()" class="w-full bg-slate-100 text-slate-700 font-bold py-2.5 rounded-xl hover:bg-slate-200 transition flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-pen-to-square"></i> تعديل بياناتي
+                </button>
+                <button onclick="logout()" class="w-full bg-red-50 text-red-600 font-bold py-2.5 rounded-xl hover:bg-red-100 transition flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+
+        <!-- نصائح التبرع بالدم — تحت كرت البيانات مباشرة -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div class="h-1.5 bg-gradient-to-l from-amber-400 to-yellow-500 w-full"></div>
+            <div class="p-4">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-sm"></i>
+                    </div>
+                    <h3 class="text-sm font-black text-slate-700">نصائح التبرع بالدم</h3>
+                </div>
+                <div id="tipSlider" class="relative rounded-xl overflow-hidden">
+                    <div id="tipCard" class="p-3 rounded-xl border border-amber-100 bg-amber-50" style="min-height:100px;transition:opacity 0.28s ease,transform 0.28s ease;">
+                        <div class="flex items-start gap-3">
+                            <div id="tipIconBox" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0 shadow-sm"></div>
+                            <p id="tipText" class="text-sm font-bold text-slate-700 leading-relaxed flex-1 pt-1"></p>
+                        </div>
+                        <div class="flex justify-between items-center mt-3">
+                            <div id="tipDots" class="flex gap-1.5 flex-wrap"></div>
+                            <button id="tipBtn" onclick="randomTip()" class="text-xs px-3 py-1.5 rounded-full font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-shuffle text-xs"></i> نصيحة أخرى
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- أثر تبرعاتك -->
+        <div class="rounded-2xl overflow-hidden shadow-sm" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+            <div class="p-4">
+                <!-- Header -->
+                <div class="flex items-center gap-2.5 mb-4">
+                    <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-heart-pulse text-red-400 text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-white leading-none">أثر تبرعاتك</h3>
+                        <p class="text-[10px] text-white/50 mt-0.5">كل تبرع يصنع فرقًا</p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-3 gap-2 mb-4">
+                    <div class="bg-white/8 rounded-xl p-2.5 text-center border border-white/10">
+                        <p id="impactDonations" class="text-xl font-black text-white leading-none">0</p>
+                        <p class="text-[9px] text-white/50 mt-0.5 leading-tight">تبرعاتي</p>
+                    </div>
+                    <div class="bg-white/8 rounded-xl p-2.5 text-center border border-white/10">
+                        <p id="impactLives" class="text-xl font-black text-red-400 leading-none">0</p>
+                        <p class="text-[9px] text-white/50 mt-0.5 leading-tight">حياة أنقذتها</p>
+                    </div>
+                    <div class="bg-white/8 rounded-xl p-2.5 text-center border border-white/10">
+                        <p id="impactMl" class="text-xl font-black text-blue-300 leading-none">0</p>
+                        <p class="text-[9px] text-white/50 mt-0.5 leading-tight">مل دم</p>
+                    </div>
+                </div>
+
+                <!-- Badge Level -->
+                <div id="donorBadgeBox" class="bg-white/8 border border-white/10 rounded-xl p-3">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <div id="badgeIconWrap" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0"></div>
+                        <div class="flex-1 min-w-0">
+                            <p id="badgeTitle" class="text-xs font-black text-white leading-none"></p>
+                            <p id="badgeSubtitle" class="text-[10px] text-white/50 mt-0.5"></p>
+                        </div>
+                    </div>
+                    <!-- Progress bar -->
+                    <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <div id="badgeProgress" class="h-full rounded-full transition-all duration-700" style="width:0%"></div>
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span id="badgeProgressLabel" class="text-[9px] text-white/40"></span>
+                        <span id="badgeNextLabel" class="text-[9px] text-white/40"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CARDS ===== -->
+    <div class="xl:col-span-2 lg:col-span-2 space-y-5">
+
+        <!-- قسم التبرع -->
+        <div>
+            <div class="flex items-center gap-2 mb-3">
+                <div class="w-1 h-5 bg-red-500 rounded-full"></div>
+                <p class="text-sm font-black text-slate-500 uppercase tracking-wide">أنشطة التبرع</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+
+                <!-- مواعيد التبرع -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="h-1.5 bg-gradient-to-l from-blue-400 to-blue-600 w-full"></div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-calendar-check text-blue-600 text-sm"></i>
+                            </div>
+                            <h3 class="text-sm font-black text-slate-700 leading-tight">مواعيد التبرع</h3>
+                        </div>
+                        <div id="appointmentsList" class="flex-1 min-h-[60px]">
+                            <p class="text-slate-400 text-xs text-center py-3">لا توجد مواعيد حالياً.</p>
+                        </div>
+                        <a href="register.html" class="mt-3 block w-full bg-blue-600 text-white text-center font-bold py-2 rounded-xl hover:bg-blue-700 transition text-xs">
+                            <i class="fa-solid fa-heart-pulse ml-1"></i> احجز موعد تبرع
+                        </a>
+                    </div>
+                </div>
+
+                <!-- طلباتي كمتبرع - قيد الانتظار -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="h-1.5 bg-gradient-to-l from-amber-400 to-red-500 w-full"></div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-hand-holding-medical text-red-600 text-sm"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-black text-slate-700 leading-tight">طلباتي كمتبرع</h3>
+                                <span class="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-bold">قيد الانتظار</span>
+                            </div>
+                        </div>
+                        <div id="myBloodRequests" class="flex-1 min-h-[60px]">
+                            <p class="text-slate-400 text-xs text-center py-3">لا توجد طلبات.</p>
+                        </div>
+                        <a href="search.html" class="mt-3 block w-full bg-red-50 text-red-600 text-center font-bold py-2 rounded-xl hover:bg-red-100 transition text-xs border border-red-200">
+                            <i class="fa-solid fa-magnifying-glass ml-1"></i> ابحث عن مستشفى
+                        </a>
+                    </div>
+                </div>
+
+                <!-- أرشيف تبرعاتي -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="h-1.5 bg-gradient-to-l from-emerald-400 to-teal-500 w-full"></div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-box-archive text-emerald-600 text-sm"></i>
+                            </div>
+                            <h3 class="text-sm font-black text-slate-700 leading-tight">أرشيف تبرعاتي</h3>
+                        </div>
+                        <div id="myDonorArchive" class="flex-1 min-h-[60px]">
+                            <p class="text-slate-400 text-xs text-center py-3">لا يوجد أرشيف.</p>
+                        </div>
+                        <a href="user-reports.html" class="mt-3 block w-full bg-emerald-50 text-emerald-700 text-center font-bold py-2 rounded-xl hover:bg-emerald-100 transition text-xs border border-emerald-200">
+                            <i class="fa-solid fa-chart-pie ml-1"></i> عرض التقارير
+                        </a>
+                    </div>
+                </div>
+
+                <!-- استماراتي للتبرع -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="h-1.5 bg-gradient-to-l from-sky-400 to-blue-600 w-full"></div>
+                    <div class="p-4 flex flex-col flex-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-sky-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-clipboard-list text-sky-600 text-sm"></i>
+                            </div>
+                            <h3 class="text-sm font-black text-slate-700 leading-tight">استماراتي للتبرع</h3>
+                        </div>
+                        <div id="myQuestionnaires" class="flex-1 min-h-[60px]">
+                            <p class="text-slate-400 text-xs text-center py-3">لم تُقدِّم استمارة بعد.</p>
+                        </div>
+                        <button onclick="openDonationForm()" class="mt-3 w-full bg-sky-600 text-white font-bold py-2 rounded-xl hover:bg-sky-700 transition text-xs flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-plus"></i> استمارة جديدة
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- طلبات الاستغاثة النشطة - Full Width -->
+        <div class="rounded-2xl border-2 border-red-200 bg-gradient-to-l from-red-50 via-orange-50 to-amber-50 shadow-sm overflow-hidden">
+            <div class="h-1 bg-gradient-to-l from-red-400 via-orange-400 to-amber-400"></div>
+            <div class="p-4">
+                <h3 class="text-sm font-black mb-3 flex items-center gap-2">
+                    <span class="w-7 h-7 bg-red-600 rounded-full flex items-center justify-center shrink-0 animate-pulse">
+                        <i class="fa-solid fa-triangle-exclamation text-white text-xs"></i>
+                    </span>
+                    طلبات الاستغاثة النشطة
+                    <span class="text-[10px] bg-red-600 text-white px-2 py-0.5 rounded-full font-bold">عاجل</span>
+                </h3>
+                <div id="emergencyList" class="grid sm:grid-cols-2 gap-3">
+                    <p class="text-slate-400 text-sm text-center py-4 sm:col-span-2">لا توجد طلبات استغاثة نشطة حالياً.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- مستشفيات تحتاج فصيلتك -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+            <div class="h-1.5 bg-gradient-to-l from-red-400 to-rose-600 w-full"></div>
+            <div class="p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-hospital text-red-600 text-sm"></i>
+                        </div>
+                        <h3 class="text-sm font-black text-slate-700">مستشفيات تحتاج فصيلتك</h3>
+                    </div>
+                    <span id="hospitalsNeedCount" class="hidden text-[10px] font-black bg-red-600 text-white px-2 py-0.5 rounded-full"></span>
+                </div>
+                <div id="hospitalsNeedBlood" class="min-h-[50px]">
+                    <p class="text-slate-400 text-xs text-center py-3">سجل دخولك لرؤية المستشفيات.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="space-y-5">
+
+        <!-- ===== قسم المريض (right column) ===== -->
+        <div class="space-y-3">
+            <div class="flex items-center gap-2">
+                <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
+                <p class="text-sm font-black text-slate-500 tracking-wide">طلبات المريض</p>
+            </div>
+
+            <!-- طلباتي كمريض - قيد الانتظار -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="h-1.5 bg-gradient-to-l from-violet-400 to-purple-600 w-full"></div>
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-purple-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-bed-pulse text-purple-600 text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-black text-slate-700 leading-none">طلباتي كمريض</h3>
+                                <span class="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-bold">قيد الانتظار</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="myPatientRequests" class="min-h-[44px]">
+                        <p class="text-slate-400 text-xs text-center py-2">لا توجد طلبات.</p>
+                    </div>
+                    <a href="Patient_page.html" class="mt-2 block w-full bg-purple-600 text-white text-center font-bold py-2 rounded-xl hover:bg-purple-700 transition text-xs">
+                        <i class="fa-solid fa-plus ml-1"></i> طلب دم كمريض
+                    </a>
+                </div>
+            </div>
+
+            <!-- أرشيف طلبات المريض -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="h-1.5 bg-gradient-to-l from-fuchsia-400 to-purple-500 w-full"></div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 rounded-xl bg-fuchsia-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-box-archive text-fuchsia-600 text-xs"></i>
+                        </div>
+                        <h3 class="text-sm font-black text-slate-700">أرشيف طلبات المريض</h3>
+                    </div>
+                    <div id="myPatientArchive" class="min-h-[44px]">
+                        <p class="text-slate-400 text-xs text-center py-2">لا يوجد أرشيف.</p>
+                    </div>
+                    <a href="Patient_page.html" class="mt-2 block w-full bg-fuchsia-50 text-fuchsia-700 text-center font-bold py-2 rounded-xl hover:bg-fuchsia-100 transition text-xs border border-fuchsia-200">
+                        <i class="fa-solid fa-file-medical ml-1"></i> طلب مريض جديد
+                    </a>
+                </div>
+            </div>
+
+            <!-- حالة تسجيلي كمتبرع -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="h-1.5 bg-gradient-to-l from-slate-400 to-slate-600 w-full"></div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-id-card text-slate-600 text-xs"></i>
+                        </div>
+                        <h3 class="text-sm font-black text-slate-700">حالة تسجيلي كمتبرع</h3>
+                    </div>
+                    <div id="donorRegistrationStatus" class="min-h-[44px]">
+                        <p class="text-slate-400 text-xs text-center py-2">جاري التحميل...</p>
+                    </div>
+                    <a href="register.html" class="mt-2 block w-full bg-slate-100 text-slate-700 text-center font-bold py-2 rounded-xl hover:bg-slate-200 transition text-xs">
+                        <i class="fa-solid fa-pen-to-square ml-1"></i> تعديل التسجيل
+                    </a>
+                </div>
+            </div>
+
+            <!-- سجل التبرعات -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="h-1.5 bg-gradient-to-l from-teal-400 to-emerald-600 w-full"></div>
+                <div class="p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-clock-rotate-left text-teal-600 text-xs"></i>
+                        </div>
+                        <h3 class="text-sm font-black text-slate-700">سجل التبرعات</h3>
+                    </div>
+                    <div id="donationHistoryList" class="min-h-[44px]">
+                        <p class="text-slate-400 text-xs text-center py-2">لا يوجد سجل تبرعات.</p>
+                    </div>
+                    <a href="user-reports.html" class="mt-2 block w-full bg-teal-600 text-white text-center font-bold py-2 rounded-xl hover:bg-teal-700 transition text-xs">
+                        <i class="fa-solid fa-chart-bar ml-1"></i> عرض تقرير التبرعات
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+                    <!-- Mobile sidebar info (shown on mobile when logged in) -->
+                    <div id="mobileSidebarCard" class="hidden xl:hidden card p-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-red-50 border-4 border-red-100 overflow-hidden shadow-lg flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user text-2xl text-red-300" id="mobilePhotoIcon"></i>
+                                <img id="mobilePhotoImg" class="hidden w-full h-full object-cover" alt="">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-bold text-slate-800" id="mobileUserName">-</h3>
+                                <span id="mobileBloodType" class="bg-red-100 text-red-700 px-3 py-0.5 rounded-full font-black text-sm">-</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 mt-3">
+                            <button onclick="openEditProfileModal()" class="flex-1 bg-slate-100 text-slate-700 font-bold py-2 rounded-xl text-xs text-center">تعديل البيانات</button>
+                            <button onclick="logout()" class="flex-1 bg-red-50 text-red-600 font-bold py-2 rounded-xl text-xs text-center">خروج</button>
+                        </div>
+                    </div>
+
+                    <!-- روابط سريعة للزوار -->
+                    <div id="guestQuickLinks" class="hidden card p-5">
+                        <h3 class="text-base font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-link text-slate-400"></i> روابط سريعة</h3>
+                        <div class="space-y-2">
+                            <a href="register.html" class="flex items-center gap-2 p-3 bg-red-50 text-red-700 rounded-xl font-bold text-sm hover:bg-red-100 transition">
+                                <i class="fa-solid fa-heart-pulse"></i> سجل كمتبرع الآن
+                            </a>
+                            <a href="search.html" class="flex items-center gap-2 p-3 bg-slate-50 text-slate-700 rounded-xl font-bold text-sm hover:bg-slate-100 transition">
+                                <i class="fa-solid fa-magnifying-glass"></i> البحث عن المتبرع
+                            </a>
+                            <a href="terms.html" class="flex items-center gap-2 p-3 bg-slate-50 text-slate-700 rounded-xl font-bold text-sm hover:bg-slate-100 transition">
+                                <i class="fa-solid fa-file-medical"></i> شروط التبرع
+                            </a>
+                            <a href="hospital-register.html" class="flex items-center gap-2 p-3 bg-blue-50 text-blue-700 rounded-xl font-bold text-sm hover:bg-blue-100 transition">
+                                <i class="fa-solid fa-hospital"></i> تسجيل مستشفى جديدة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Emergency Request Modal -->
+    <div id="emergencyModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-50 flex justify-center items-center z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-xl font-bold mb-4 text-slate-800 text-center">طلب دم في حالة طوارئ</h3>
+            <form onsubmit="submitEmergencyRequest(event)" class="space-y-4 text-right">
+                <div>
+                    <label class="block text-sm font-bold mb-2">الفصيلة المطلوبة</label>
+                    <select id="emergencyBlood" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 outline-none">
+                        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                        <option value="RH Null">⭐ RH Null (الدم الذهبي)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">الكمية (وحدات)</label>
+                    <input type="number" id="emergencyQty" min="1" value="1" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">المدينة</label>
+                    <select id="emergencyCity" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 outline-none">
+                        <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+                        <option>المنصورة</option><option>أسيوط</option><option>طنطا</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-2">ملاحظات</label>
+                    <textarea id="emergencyNotes" rows="2" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 outline-none"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeEmergencyModal()" class="flex-1 bg-slate-100 text-slate-700 font-bold py-3 rounded-xl hover:bg-slate-200 transition">إلغاء</button>
+                    <button type="submit" class="flex-1 bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 transition">إرسال الطلب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== DONATION QUESTIONNAIRE MODAL ===== -->
+    <div id="donationFormModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex justify-center items-start z-50 overflow-y-auto py-6">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl mx-4 animate__animated animate__fadeInDown">
+            <!-- Header -->
+            <div class="bg-gradient-to-l from-red-600 to-red-700 text-white p-6 rounded-t-3xl">
+                <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-clipboard-list"></i> استمارة طلب التبرع بالدم</h3>
+                <p class="text-red-100 text-sm mt-1">يرجى الإجابة بصدق على جميع الأسئلة لضمان سلامة المتبرع والمريض</p>
+            </div>
+
+            <form onsubmit="submitDonationForm(event)" class="p-6 space-y-5 text-right">
+
+                <!-- اختيار المستشفى -->
+                <div class="bg-blue-50 rounded-2xl p-4 border border-blue-100">
+                    <label class="block text-sm font-bold mb-2 text-blue-800"><i class="fa-solid fa-hospital ml-2"></i> اختر المستشفى التي تريد التبرع لها <span class="text-red-500">*</span></label>
+                    <select id="qHospital" required class="w-full p-3 rounded-xl bg-white border border-blue-200 outline-none focus:border-blue-500">
+                        <option value="">-- اختر المستشفى --</option>
+                    </select>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold text-slate-700 border-b pb-2"><i class="fa-solid fa-stethoscope ml-2 text-red-500"></i> أسئلة الفحص الطبي</h4>
+
+                    <!-- Q1 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">١. هل تشعر بصحة جيدة وتعافٍ كامل اليوم؟</p>
+                        <div class="flex gap-3">
+                            <div class="q-radio flex-1"><input type="radio" name="q1" id="q1y" value="نعم" required class="hidden"><label for="q1y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q1" id="q1n" value="لا" class="hidden"><label for="q1n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٢. هل وزنك يزيد عن 50 كجم؟</p>
+                        <div class="flex gap-3">
+                            <div class="q-radio flex-1"><input type="radio" name="q2" id="q2y" value="نعم" required class="hidden"><label for="q2y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q2" id="q2n" value="لا" class="hidden"><label for="q2n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٣. هل تبرعت بالدم في آخر 3 أشهر؟</p>
+                        <div class="flex gap-3">
+                            <div class="q-radio flex-1"><input type="radio" name="q3" id="q3y" value="نعم" required class="hidden"><label for="q3y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q3" id="q3n" value="لا" class="hidden"><label for="q3n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٤. هل تعاني من أمراض مزمنة (قلب، ضغط، سكر، الخ)؟</p>
+                        <div class="flex gap-3 mb-2">
+                            <div class="q-radio flex-1"><input type="radio" name="q4" id="q4y" value="نعم" required class="hidden" onchange="toggleDetail('q4detail', true)"><label for="q4y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q4" id="q4n" value="لا" class="hidden" onchange="toggleDetail('q4detail', false)"><label for="q4n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                        <input type="text" id="q4detail" placeholder="إذا نعم، يرجى التوضيح..." class="hidden w-full p-2 rounded-xl bg-white border border-slate-200 outline-none text-sm mt-1">
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٥. هل تتناول أدوية حالياً؟</p>
+                        <div class="flex gap-3 mb-2">
+                            <div class="q-radio flex-1"><input type="radio" name="q5" id="q5y" value="نعم" required class="hidden" onchange="toggleDetail('q5detail', true)"><label for="q5y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q5" id="q5n" value="لا" class="hidden" onchange="toggleDetail('q5detail', false)"><label for="q5n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                        <input type="text" id="q5detail" placeholder="إذا نعم، اذكر الأدوية..." class="hidden w-full p-2 rounded-xl bg-white border border-slate-200 outline-none text-sm mt-1">
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٦. هل أجريت عملية جراحية في آخر 6 أشهر؟</p>
+                        <div class="flex gap-3">
+                            <div class="q-radio flex-1"><input type="radio" name="q6" id="q6y" value="نعم" required class="hidden"><label for="q6y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q6" id="q6n" value="لا" class="hidden"><label for="q6n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٧. هل سبق إصابتك بالتهاب الكبد الوبائي (B أو C) أو الإيدز؟</p>
+                        <div class="flex gap-3">
+                            <div class="q-radio flex-1"><input type="radio" name="q7" id="q7y" value="نعم" required class="hidden"><label for="q7y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q7" id="q7n" value="لا" class="hidden"><label for="q7n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٨. (للإناث) هل أنتِ حامل حالياً أو ترضعين؟</p>
+                        <div class="flex gap-3">
+                            <div class="q-radio flex-1"><input type="radio" name="q8" id="q8y" value="نعم" required class="hidden"><label for="q8y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q8" id="q8n" value="لا" class="hidden"><label for="q8n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا / ذكر</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-3">٩. هل تعرضت لوشم أو ثقب جسم في آخر 6 أشهر؟</p>
+                        <div class="flex gap-3">
+                            <div class="q-radio flex-1"><input type="radio" name="q9" id="q9y" value="نعم" required class="hidden"><label for="q9y" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">نعم</label></div>
+                            <div class="q-radio flex-1"><input type="radio" name="q9" id="q9n" value="لا" class="hidden"><label for="q9n" class="block text-center py-2 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm transition">لا</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <p class="font-bold text-sm text-slate-800 mb-2">١٠. هل لديك ملاحظات إضافية للمستشفى؟ (اختياري)</p>
+                        <textarea id="qNotes" rows="2" placeholder="أي معلومات إضافية تريد إرسالها للمستشفى..." class="w-full p-3 rounded-xl bg-white border border-slate-200 outline-none text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Notice -->
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <p class="text-amber-800 text-xs font-bold"><i class="fa-solid fa-circle-info ml-2"></i>بعد إرسال الاستمارة، ستراجعها المستشفى وتحدد موعد التبرع عند الموافقة.</p>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeDonationForm()" class="flex-1 bg-slate-100 text-slate-700 font-bold py-3 rounded-xl hover:bg-slate-200 transition">إلغاء</button>
+                    <button type="submit" class="flex-1 bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> إرسال الاستمارة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="hidden fixed inset-0 bg-slate-900/60 flex justify-center items-center z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <h3 class="text-xl font-bold mb-5 text-slate-800 flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-red-500"></i> تعديل بياناتي</h3>
+            <form onsubmit="saveProfileEdits(event)" class="space-y-4 text-right">
+                <div>
+                    <label class="block text-sm font-bold mb-1.5">الاسم بالكامل</label>
+                    <input type="text" id="editName" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-red-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1.5">رقم الهاتف</label>
+                    <input type="tel" id="editPhone" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-red-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1.5">كلمة المرور الجديدة (اتركها فارغة إذا لم ترد التغيير)</label>
+                    <input type="password" id="editPassword" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-red-500" placeholder="أدخل كلمة مرور جديدة...">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeEditProfileModal()" class="flex-1 bg-slate-100 text-slate-700 font-bold py-3 rounded-xl">إلغاء</button>
+                    <button type="submit" class="flex-1 bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 transition">حفظ التعديلات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-white pt-12 pb-8 mt-auto">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 mb-10">
+                <div>
+                    <h2 class="text-xl font-bold mb-3">بنك الدم المصري</h2>
+                    <p class="text-slate-400 text-sm">مشروع تخرج يهدف لإنقاذ الأرواح وتسهيل التبرع بالدم.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-red-500">المعلومات الطبية</h3>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li><a href="terms.html" class="hover:text-white">شروط التبرع</a></li>
+                        <li><a href="benefits.html" class="hover:text-white">فوائد التبرع</a></li>
+                        <li><a href="risks.html" class="hover:text-white">موانع التبرع</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-red-500">تواصل معنا</h3>
+                    <p class="text-slate-300 text-sm"><i class="fa-solid fa-phone text-red-500 ml-2"></i> 19999</p>
+                    <p class="text-slate-300 text-sm mt-2"><i class="fa-solid fa-envelope text-red-500 ml-2"></i> support@bloodbank.eg</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-6 text-center text-slate-500 text-sm">جميع الحقوق محفوظة &copy; 2026</div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed bottom-8 left-8 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/hospital.js"></script>
+    <script>
+        // ===== Auth-aware rendering =====
+        function renderUserDashboard() {
+            const auth = getAuth();
+            const user = auth && auth.role === 'donor' ? auth.user : null;
+
+            if (!user) {
+                // Guest mode
+                document.getElementById('guestBanner').classList.remove('hidden');
+                document.getElementById('loggedHeader').classList.add('hidden');
+                document.getElementById('userSidebar').classList.add('hidden');
+                document.getElementById('mobileSidebarCard').classList.add('hidden');
+                document.getElementById('guestQuickLinks').classList.remove('hidden');
+                renderGuestView();
+                return;
+            }
+
+            // Logged-in mode
+            document.getElementById('guestBanner').classList.add('hidden');
+            document.getElementById('loggedHeader').classList.remove('hidden');
+            document.getElementById('userSidebar').classList.remove('hidden');
+            document.getElementById('mobileSidebarCard').classList.remove('hidden');
+            document.getElementById('guestQuickLinks').classList.add('hidden');
+
+            // ===== Migration: enrich old requests missing email (fixes duplicate-ID bug) =====
+            if (user.email) {
+                const userEmail = user.email.toLowerCase();
+
+                // Blood requests: match by ID → add email
+                const allReqs = getBloodRequests();
+                let reqChanged = false;
+                allReqs.forEach(r => {
+                    if (String(r.requesterId) === String(user.id) && !r.requesterEmail) {
+                        r.requesterEmail = userEmail;
+                        reqChanged = true;
+                    }
+                });
+                if (reqChanged) setData(DATA_KEYS.bloodRequests, allReqs);
+
+                // Questionnaires: match by email → fix donorId if mismatched
+                const allQs = getDonorQuestionnaires();
+                let qChanged = false;
+                allQs.forEach(q => {
+                    if (q.donorEmail && q.donorEmail.toLowerCase() === userEmail &&
+                        String(q.donorId) !== String(user.id)) {
+                        q.donorId = user.id;
+                        qChanged = true;
+                    }
+                });
+                if (qChanged) setData(DATA_KEYS.donorQuestionnaires, allQs);
+            }
+
+            document.getElementById('userName').textContent = 'مرحباً، ' + user.fullName;
+            document.getElementById('userBloodType').textContent = user.bloodType;
+            renderSidebar(user);
+            renderAppointments(user);
+            renderMyBloodRequests(user);
+            renderMyDonorArchive(user);
+            renderMyQuestionnaires(user);
+            renderMyPatientRequests(user);
+            renderMyPatientArchive(user);
+            renderDonorRegistrationStatus(user);
+            renderHospitalsNeedBlood(user);
+            renderEmergencyList(user);
+            renderImpactCard(user);
+        }
+
+        function renderGuestView() {
+            const msg = '<p class="text-slate-400 text-sm text-center py-4">سجل دخولك لرؤية بياناتك.</p>';
+            ['appointmentsList','myBloodRequests','myDonorArchive','myQuestionnaires','myPatientRequests','myPatientArchive','donorRegistrationStatus','donationHistoryList'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = msg;
+            });
+            const hNeed = document.getElementById('hospitalsNeedBlood');
+            if (hNeed) hNeed.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">سجل دخولك لرؤية المستشفيات المحتاجة لفصيلتك.</p>';
+            const sList = document.getElementById('emergencyList');
+            if (sList) sList.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">لا توجد طلبات نشطة حالياً.</p>';
+        }
+
+        function renderSidebar(user) {
+            document.getElementById('sidebarName').textContent = user.fullName || '-';
+            document.getElementById('sidebarBloodType').textContent = user.bloodType || '-';
+            document.getElementById('sidebarPhone').textContent = user.phone || '-';
+            document.getElementById('sidebarCity').textContent = (user.governorate || user.city || '-') + (user.center ? ' / ' + user.center : '');
+            document.getElementById('sidebarEmail').textContent = user.email || '-';
+            document.getElementById('sidebarDate').textContent = 'تسجيل: ' + (user.createdAt || '-');
+
+            // Mobile sidebar
+            document.getElementById('mobileUserName').textContent = user.fullName || '-';
+            document.getElementById('mobileBloodType').textContent = user.bloodType || '-';
+
+            // Photo
+            if (user.photo) {
+                document.getElementById('sidebarPhotoImg').src = user.photo;
+                document.getElementById('sidebarPhotoImg').classList.remove('hidden');
+                document.getElementById('sidebarPhotoIcon').classList.add('hidden');
+                document.getElementById('mobilePhotoImg').src = user.photo;
+                document.getElementById('mobilePhotoImg').classList.remove('hidden');
+                document.getElementById('mobilePhotoIcon').classList.add('hidden');
+            }
+
+            // Donor status badge in sidebar
+            const donors = getDonors();
+            const myRecord = donors.find(d => String(d.id) === String(user.id));
+            const st = myRecord ? (myRecord.adminStatus || 'pending') : 'pending';
+            const stMap = { pending: 'قيد المراجعة', approved: 'متبرع معتمد ✓' };
+            const stColor = { pending: 'bg-amber-100 text-amber-700', approved: 'bg-emerald-100 text-emerald-700' };
+            document.getElementById('sidebarDonorStatus').innerHTML = `<span class="inline-block w-full text-center text-xs font-bold py-1.5 px-3 rounded-full ${stColor[st] || 'bg-slate-100 text-slate-600'}">${stMap[st] || st}</span>`;
+        }
+
+        function renderImpactCard(user) {
+            // Count approved blood donations for this user
+            const approvedDonations = getBloodRequests().filter(r =>
+                isMyBloodRequest(r, user) && r.status === 'approved'
+            ).length;
+
+            // Badge levels: [minDonations, label, subtitle, icon, color, gradientClass]
+            const levels = [
+                [0,  'متبرع جديد',     'ابدأ رحلتك الآن',          '🌱', '#94a3b8', 'from-slate-400 to-slate-500',   1],
+                [1,  'متبرع برونزي',   'تبرع واحد أنقذ حياة',       '🥉', '#cd7f32', 'from-amber-600 to-yellow-700',  3],
+                [3,  'متبرع فضي',      'أنت بطل حقيقي',            '🥈', '#94a3b8', 'from-slate-400 to-slate-300',   5],
+                [5,  'متبرع ذهبي',     'إنجاز رائع — شكراً لك',    '🥇', '#f59e0b', 'from-yellow-400 to-amber-500',  10],
+                [10, 'متبرع بلاتيني',  'أسطورة إنقاذ الأرواح',      '💎', '#7c3aed', 'from-violet-500 to-purple-600', 99],
+            ];
+
+            // Find current level
+            let lvlIdx = 0;
+            for (let i = levels.length - 1; i >= 0; i--) {
+                if (approvedDonations >= levels[i][0]) { lvlIdx = i; break; }
+            }
+            const [minThis, label, subtitle, icon, , gradClass, minNext] = levels[lvlIdx];
+            const nextLevel = levels[Math.min(lvlIdx + 1, levels.length - 1)];
+            const isMax = lvlIdx === levels.length - 1;
+            const progress = isMax ? 100 : Math.min(100, Math.round(((approvedDonations - minThis) / (minNext - minThis)) * 100));
+
+            // Animate counter helper
+            const animCount = (elId, target) => {
+                const el = document.getElementById(elId);
+                if (!el) return;
+                let cur = 0;
+                const step = Math.max(1, Math.ceil(target / 30));
+                const t = setInterval(() => {
+                    cur = Math.min(cur + step, target);
+                    el.textContent = cur;
+                    if (cur >= target) clearInterval(t);
+                }, 30);
+            };
+
+            animCount('impactDonations', approvedDonations);
+            animCount('impactLives', approvedDonations * 3);
+            animCount('impactMl', approvedDonations * 450);
+
+            // Badge
+            document.getElementById('badgeIconWrap').style.background = 'rgba(255,255,255,0.1)';
+            document.getElementById('badgeIconWrap').textContent = icon;
+            document.getElementById('badgeTitle').textContent = label;
+            document.getElementById('badgeSubtitle').textContent = subtitle;
+
+            const bar = document.getElementById('badgeProgress');
+            bar.className = `h-full rounded-full transition-all duration-700 bg-gradient-to-r ${gradClass}`;
+            setTimeout(() => { bar.style.width = progress + '%'; }, 100);
+
+            document.getElementById('badgeProgressLabel').textContent = approvedDonations + ' تبرع';
+            document.getElementById('badgeNextLabel').textContent = isMax
+                ? '🏆 أعلى مستوى'
+                : 'التالي: ' + nextLevel[1] + ' عند ' + minNext;
+        }
+
+        function renderAppointments(user) {
+            const hospitals = getHospitals();
+            const container = document.getElementById('appointmentsList');
+            const approvedReqs = getBloodRequests().filter(r => isMyBloodRequest(r, user) && r.status === 'approved' && r.appointmentDate);
+            const approvedQs = getDonorQuestionnaires().filter(q => isMyQuestionnaire(q, user) && q.status === 'approved' && q.appointmentDate);
+            const items = [];
+            approvedReqs.forEach(r => {
+                const h = hospitals.find(ho => String(ho.id) === String(r.hospitalId));
+                items.push(`<div class="p-4 bg-gradient-to-l from-blue-50 to-indigo-50 rounded-2xl border border-blue-200 mb-3 shadow-sm">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-calendar-check text-white text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="font-black text-blue-800 text-sm">كرت موعد التبرع</p>
+                            <p class="text-[10px] text-blue-500">طلب دم</p>
+                        </div>
+                        <span class="mr-auto bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded-full font-bold">${r.bloodType}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-1"><i class="fa-solid fa-hospital ml-1 text-blue-400"></i>${h ? h.name : 'مستشفى'}</p>
+                    <div class="bg-white rounded-xl p-2.5 border border-blue-100 mt-2">
+                        <p class="text-xs text-slate-400 font-bold">موعد التبرع</p>
+                        <p class="text-blue-700 font-black text-base mt-0.5"><i class="fa-solid fa-calendar-day ml-1"></i>${r.appointmentDate}</p>
+                    </div>
+                </div>`);
+            });
+            approvedQs.forEach(q => {
+                items.push(`<div class="p-4 bg-gradient-to-l from-emerald-50 to-green-50 rounded-2xl border border-emerald-200 mb-3 shadow-sm">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-calendar-check text-white text-xs"></i>
+                        </div>
+                        <div>
+                            <p class="font-black text-emerald-800 text-sm">كرت موعد التبرع</p>
+                            <p class="text-[10px] text-emerald-500">استمارة تبرع</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 mb-1"><i class="fa-solid fa-hospital ml-1 text-emerald-400"></i>${q.hospitalName || '-'}</p>
+                    <div class="bg-white rounded-xl p-2.5 border border-emerald-100 mt-2">
+                        <p class="text-xs text-slate-400 font-bold">موعد التبرع</p>
+                        <p class="text-emerald-700 font-black text-base mt-0.5"><i class="fa-solid fa-calendar-day ml-1"></i>${q.appointmentDate}</p>
+                    </div>
+                </div>`);
+            });
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">لا توجد مواعيد محددة حالياً.</p>';
+            } else {
+                container.innerHTML = items.join('');
+            }
+        }
+
+        function markBloodRequestSeen(id) {
+            const reqs = getBloodRequests();
+            const req = reqs.find(r => r.id === id);
+            if (req) { req.seenByDonor = true; setData(DATA_KEYS.bloodRequests, reqs); }
+            const auth = getAuth();
+            if (auth) { renderMyBloodRequests(auth.user); renderMyDonorArchive(auth.user); }
+        }
+
+        function markQuestionnaireSeen(id) {
+            const qs = getDonorQuestionnaires();
+            const q = qs.find(x => x.id === id);
+            if (q) { q.seenByDonor = true; setData(DATA_KEYS.donorQuestionnaires, qs); }
+            const auth = getAuth();
+            if (auth) { renderMyBloodRequests(auth.user); renderMyDonorArchive(auth.user); }
+        }
+
+        function renderMyBloodRequests(user) {
+            const hospitals = getHospitals();
+            const container = document.getElementById('myBloodRequests');
+
+            const pendingReqs = getBloodRequests().filter(r => isMyBloodRequest(r, user) && r.status === 'pending');
+            const recentApprovedReqs = getBloodRequests().filter(r =>
+                isMyBloodRequest(r, user) &&
+                r.status === 'approved' &&
+                !r.seenByDonor
+            );
+            const pendingQs = getDonorQuestionnaires().filter(q => isMyQuestionnaire(q, user) && q.status === 'pending');
+            const recentApprovedQs = getDonorQuestionnaires().filter(q =>
+                isMyQuestionnaire(q, user) &&
+                q.status === 'approved' &&
+                !q.seenByDonor
+            );
+
+            const items = [];
+
+            pendingReqs.forEach(r => {
+                const h = hospitals.find(ho => String(ho.id) === String(r.hospitalId));
+                items.push(`<div class="p-3 bg-amber-50 rounded-xl border border-amber-100 mb-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-600 font-bold text-sm">${r.bloodType}</span>
+                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full font-bold">قيد الانتظار</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${h ? h.name : (r.hospitalName || 'مستشفى')}</p>
+                    <p class="text-xs text-slate-400 mt-0.5">${r.date || '-'}</p>
+                </div>`);
+            });
+
+            recentApprovedReqs.forEach(r => {
+                const h = hospitals.find(ho => String(ho.id) === String(r.hospitalId));
+                const approverLabel = r.approvedBy === 'admin'
+                    ? '<p class="text-[10px] text-blue-600 font-bold mt-0.5"><i class="fa-solid fa-shield-halved ml-1"></i>تمت الموافقة عن طريق الأدمن</p>'
+                    : r.approvedBy === 'hospital'
+                    ? '<p class="text-[10px] text-emerald-700 font-bold mt-0.5"><i class="fa-solid fa-hospital ml-1"></i>تمت الموافقة عن طريق المستشفي</p>' : '';
+                items.push(`<div class="p-3 bg-emerald-50 rounded-xl border-2 border-emerald-400 mb-2 shadow-sm">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-red-600 font-bold text-sm">${r.bloodType}</span>
+                        <span class="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full font-bold animate-pulse">✓ موافقة جديدة</span>
+                    </div>
+                    <p class="text-xs text-slate-500">${h ? h.name : (r.hospitalName || 'مستشفى')}</p>
+                    ${r.appointmentDate ? `<div class="mt-2 bg-white rounded-lg p-2 border border-emerald-200">
+                        <p class="text-[10px] text-slate-400 font-bold">موعد التبرع المحدد</p>
+                        <p class="text-emerald-700 font-black text-sm mt-0.5"><i class="fa-solid fa-calendar-check ml-1"></i>${r.appointmentDate}</p>
+                        ${approverLabel}
+                    </div>` : approverLabel}
+                    <p class="text-[10px] text-slate-400 mt-1.5 italic text-center"><i class="fa-solid fa-box-archive ml-1 text-emerald-400"></i>سيتم نقل الطلب إلى الأرشيف تلقائياً بعد التأكيد</p>
+                    <button onclick="markBloodRequestSeen(${r.id})" class="mt-1 w-full bg-emerald-600 text-white text-xs font-bold py-1.5 rounded-lg hover:bg-emerald-700 transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-check-double"></i> تأكيد الاستلام — نقل للأرشيف
+                    </button>
+                </div>`);
+            });
+
+            pendingQs.forEach(q => {
+                items.push(`<div class="p-3 bg-amber-50 rounded-xl border border-amber-100 mb-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-blue-700 font-bold text-sm"><i class="fa-solid fa-clipboard-list ml-1"></i>استمارة تبرع</span>
+                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full font-bold">قيد الانتظار</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${q.hospitalName || '-'}</p>
+                    <p class="text-xs text-slate-400 mt-0.5">${q.date || '-'}</p>
+                </div>`);
+            });
+
+            recentApprovedQs.forEach(q => {
+                items.push(`<div class="p-3 bg-emerald-50 rounded-xl border-2 border-emerald-400 mb-2 shadow-sm">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-emerald-700 font-bold text-sm"><i class="fa-solid fa-clipboard-list ml-1"></i>استمارة تبرع</span>
+                        <span class="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full font-bold animate-pulse">✓ موافقة جديدة</span>
+                    </div>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-hospital ml-1 text-slate-400"></i>${q.hospitalName || '-'}</p>
+                    ${q.appointmentDate ? `<div class="mt-2 bg-white rounded-lg p-2 border border-emerald-200">
+                        <p class="text-[10px] text-slate-400 font-bold">موعد التبرع المحدد</p>
+                        <p class="text-emerald-700 font-black text-sm mt-0.5"><i class="fa-solid fa-calendar-check ml-1"></i>${q.appointmentDate}</p>
+                    </div>` : ''}
+                    <button onclick="markQuestionnaireSeen(${q.id})" class="mt-2 w-full bg-emerald-600 text-white text-xs font-bold py-1.5 rounded-lg hover:bg-emerald-700 transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-check-double"></i> تأكيد الاستلام — نقل للأرشيف
+                    </button>
+                </div>`);
+            });
+
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">لا توجد طلبات قيد الانتظار.</p>';
+            } else {
+                container.innerHTML = items.join('');
+            }
+        }
+
+        function renderMyDonorArchive(user) {
+            const hospitals = getHospitals();
+            const container = document.getElementById('myDonorArchive');
+
+            // Approved blood requests that user confirmed (seenByDonor) OR rejected OR cancelled
+            const archived = getBloodRequests().filter(r =>
+                isMyBloodRequest(r, user) &&
+                (r.status === 'rejected' || r.status === 'cancelled_approved_elsewhere' ||
+                (r.status === 'approved' && r.seenByDonor === true))
+            );
+            // Approved questionnaires that user confirmed OR rejected
+            const archivedQs = getDonorQuestionnaires().filter(q =>
+                isMyQuestionnaire(q, user) &&
+                (q.status === 'rejected' || (q.status === 'approved' && q.seenByDonor === true))
+            );
+
+            const items = [];
+
+            const stMapR = { approved: 'تمت الموافقة', rejected: 'مرفوض', cancelled_approved_elsewhere: 'ملغي' };
+            const stColorR = { approved: 'bg-emerald-100 text-emerald-700', rejected: 'bg-red-100 text-red-700', cancelled_approved_elsewhere: 'bg-slate-100 text-slate-500' };
+            archived.forEach(r => {
+                const h = hospitals.find(ho => String(ho.id) === String(r.hospitalId));
+                items.push(`<div class="p-3 bg-slate-50 rounded-xl border border-slate-100 mb-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-600 font-bold text-sm">${r.bloodType}</span>
+                        <span class="${stColorR[r.status]} text-xs px-2 py-0.5 rounded-full font-bold">${stMapR[r.status]}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${h ? h.name : '-'}</p>
+                    ${r.appointmentDate ? `<div class="mt-2 bg-white rounded-lg p-2 border border-emerald-100">
+                        <p class="text-[10px] text-slate-400 font-bold">موعد التبرع</p>
+                        <p class="text-emerald-700 font-black text-sm mt-0.5"><i class="fa-solid fa-calendar-day ml-1"></i>${r.appointmentDate}</p>
+                        ${r.approvedBy === 'admin' ? '<p class="text-[10px] text-blue-600 font-bold mt-0.5"><i class="fa-solid fa-shield-halved ml-1"></i>تمت الموافقة عن طريق الأدمن</p>' : r.approvedBy === 'hospital' ? '<p class="text-[10px] text-emerald-700 font-bold mt-0.5"><i class="fa-solid fa-hospital ml-1"></i>تمت الموافقة عن طريق المستشفي</p>' : ''}
+                    </div>` : ''}
+                </div>`);
+            });
+
+            archivedQs.forEach(q => {
+                const stMap2 = { approved: 'تمت الموافقة', rejected: 'مرفوض' };
+                const stColor2 = { approved: 'bg-emerald-100 text-emerald-700', rejected: 'bg-red-100 text-red-700' };
+                items.push(`<div class="p-3 bg-slate-50 rounded-xl border border-slate-100 mb-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-blue-700 font-bold text-sm"><i class="fa-solid fa-clipboard-list ml-1"></i>استمارة تبرع</span>
+                        <span class="${stColor2[q.status]} text-xs px-2 py-0.5 rounded-full font-bold">${stMap2[q.status] || q.status}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${q.hospitalName || '-'}</p>
+                    ${q.appointmentDate ? `<div class="mt-2 bg-white rounded-lg p-2 border border-emerald-100">
+                        <p class="text-[10px] text-slate-400 font-bold">موعد التبرع</p>
+                        <p class="text-emerald-700 font-black text-sm mt-0.5"><i class="fa-solid fa-calendar-day ml-1"></i>${q.appointmentDate}</p>
+                    </div>` : ''}
+                    <p class="text-xs text-slate-400 mt-1">${q.date || '-'}</p>
+                </div>`);
+            });
+
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">لا توجد طلبات في الأرشيف.</p>';
+            } else {
+                container.innerHTML = items.join('');
+            }
+        }
+
+        function renderMyQuestionnaires(user) {
+            const myQs = getDonorQuestionnaires().filter(q => isMyQuestionnaire(q, user));
+            const container = document.getElementById('myQuestionnaires');
+            if (myQs.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">لم تُقدِّم أي استمارة بعد.</p>';
+            } else {
+                const stMap = { pending: 'طلبك قيد الانتظار', approved: 'تمت الموافقة ✓', rejected: 'مرفوض' };
+                const stColor = { pending: 'bg-amber-100 text-amber-700', approved: 'bg-emerald-100 text-emerald-700', rejected: 'bg-red-100 text-red-700' };
+                container.innerHTML = myQs.reverse().map(q => `
+                    <div class="p-3 bg-blue-50 rounded-xl border border-blue-100 mb-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-700 font-bold text-sm"><i class="fa-solid fa-clipboard-list ml-1"></i>${q.hospitalName || 'مستشفى'}</span>
+                            <span class="${stColor[q.status]} text-xs px-2 py-0.5 rounded-full font-bold">${stMap[q.status]}</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">${q.date || '-'}</p>
+                    </div>`).join('');
+            }
+        }
+
+        // دالة مساعدة: هل طلب المريض يخص المستخدم الحالي؟ (بالـ id أو بالـ email)
+        function isMyPatient(p, user) {
+            if (String(p.requesterId) === String(user.id)) return true;
+            if (p.requesterEmail && user.email &&
+                p.requesterEmail.toLowerCase() === user.email.toLowerCase()) return true;
+            return false;
+        }
+
+        // دالة مساعدة: هل طلب التبرع يخص المستخدم الحالي؟ (بالـ id أو بالـ email)
+        function isMyBloodRequest(r, user) {
+            if (String(r.requesterId) === String(user.id)) return true;
+            if (r.requesterEmail && user.email &&
+                r.requesterEmail.toLowerCase() === user.email.toLowerCase()) return true;
+            return false;
+        }
+
+        // دالة مساعدة: هل الاستمارة تخص المستخدم الحالي؟ (بالـ donorId أو بالـ donorEmail)
+        function isMyQuestionnaire(q, user) {
+            if (String(q.donorId) === String(user.id)) return true;
+            if (q.donorEmail && user.email &&
+                q.donorEmail.toLowerCase() === user.email.toLowerCase()) return true;
+            return false;
+        }
+
+        function renderMyPatientRequests(user) {
+            const hospitals = getHospitals();
+            const container = document.getElementById('myPatientRequests');
+            const ONE_HOUR = 60 * 60 * 1000;
+            const now = Date.now();
+
+            const pending = getPatients().filter(p => isMyPatient(p, user) && p.status === 'pending');
+            const recentApproved = getPatients().filter(p =>
+                isMyPatient(p, user) &&
+                p.status === 'approved' &&
+                p.approvedAt && (now - p.approvedAt) < ONE_HOUR
+            );
+
+            const items = [];
+
+            pending.forEach(p => {
+                const h = hospitals.find(ho => String(ho.id) === String(p.targetHospitalId));
+                items.push(`<div class="p-3 bg-amber-50 rounded-xl border border-amber-100 mb-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-600 font-bold text-sm">${p.bloodType} — ${p.quantity || '-'} وحدات</span>
+                        <span class="bg-amber-100 text-amber-700 text-xs px-2 py-0.5 rounded-full font-bold">قيد الانتظار</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${h ? h.name : (p.targetHospitalName || '-')}</p>
+                </div>`);
+            });
+
+            recentApproved.forEach(p => {
+                const h = hospitals.find(ho => String(ho.id) === String(p.targetHospitalId));
+                items.push(`<div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 mb-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-600 font-bold text-sm">${p.bloodType} — ${p.quantity || '-'} وحدات</span>
+                        <span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded-full font-bold">موافقة ✓</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${h ? h.name : (p.targetHospitalName || '-')}</p>
+                    ${p.appointmentDate ? `<p class="text-xs text-emerald-600 font-bold mt-1"><i class="fa-solid fa-calendar-check ml-1"></i>الموعد: ${p.appointmentDate}</p>` : ''}
+                    <p class="text-[10px] text-slate-400 mt-1 italic">سيتم نقل الطلب إلى الأرشيف</p>
+                </div>`);
+            });
+
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">لا توجد طلبات قيد الانتظار.</p>';
+            } else {
+                container.innerHTML = items.join('');
+            }
+        }
+
+        function renderMyPatientArchive(user) {
+            const hospitals = getHospitals();
+            const container = document.getElementById('myPatientArchive');
+            const ONE_HOUR = 60 * 60 * 1000;
+            const now = Date.now();
+
+            // Approved patients > 1 hour OR rejected
+            const archived = getPatients().filter(p =>
+                isMyPatient(p, user) &&
+                (p.status === 'rejected' || (p.status === 'approved' && (!p.approvedAt || (now - p.approvedAt) >= ONE_HOUR)))
+            );
+
+            if (archived.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">لا توجد طلبات في الأرشيف.</p>';
+            } else {
+                const stColor = { approved: 'bg-emerald-100 text-emerald-700', rejected: 'bg-red-100 text-red-700' };
+                const stMap = { approved: 'تمت الموافقة', rejected: 'مرفوض' };
+                container.innerHTML = archived.map(p => {
+                    const h = hospitals.find(ho => String(ho.id) === String(p.targetHospitalId));
+                    return `<div class="p-3 bg-slate-50 rounded-xl border border-slate-100 mb-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-red-600 font-bold text-sm">${p.bloodType} — ${p.quantity || '-'} وحدات</span>
+                            <span class="${stColor[p.status]} text-xs px-2 py-0.5 rounded-full font-bold">${stMap[p.status]}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">${h ? h.name : '-'}</p>
+                        ${p.appointmentDate ? `<div class="mt-2 bg-white rounded-lg p-2 border border-emerald-100">
+                            <p class="text-[10px] text-slate-400 font-bold">الموعد المحدد</p>
+                            <p class="text-emerald-700 font-black text-sm mt-0.5"><i class="fa-solid fa-calendar-day ml-1"></i>${p.appointmentDate}</p>
+                        </div>` : ''}
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        function renderDonorRegistrationStatus(user) {
+            const container = document.getElementById('donorRegistrationStatus');
+            const donors = getDonors();
+            const myRecord = donors.find(d => String(d.id) === String(user.id));
+            if (!myRecord) {
+                container.innerHTML = `<div class="text-center py-2">
+                    <p class="text-slate-400 text-xs mb-2">لم يتم العثور على سجل تسجيل.</p>
+                    <a href="register.html" class="inline-flex items-center gap-1 bg-blue-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs">سجل كمتبرع</a>
+                </div>`;
+            } else {
+                const st = myRecord.adminStatus || 'pending';
+                const stMap = { pending: 'قيد المراجعة من الإدارة', approved: 'معتمد ✓' };
+                const stColor = { pending: 'bg-amber-50 border-amber-200 text-amber-700', approved: 'bg-emerald-50 border-emerald-200 text-emerald-700' };
+                const stIcon = { pending: 'fa-clock text-amber-500', approved: 'fa-circle-check text-emerald-500' };
+                container.innerHTML = `<div class="p-3 rounded-xl border ${stColor[st]} mb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid ${stIcon[st]}"></i>
+                        <div>
+                            <p class="font-bold text-xs">${stMap[st]}</p>
+                            <p class="text-xs opacity-70">${st === 'pending' ? 'سيتم إشعارك عند المراجعة' : 'أنت متبرع فعّال'}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-slate-50 rounded-xl p-2.5">
+                        <p class="text-slate-400 font-bold mb-0.5">فصيلة الدم</p>
+                        <p class="font-black text-red-600 text-lg">${myRecord.bloodType || '-'}</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2.5">
+                        <p class="text-slate-400 font-bold mb-0.5">المحافظة</p>
+                        <p class="font-bold text-slate-700">${myRecord.governorate || myRecord.city || '-'}</p>
+                    </div>
+                </div>`;
+            }
+        }
+
+        function renderHospitalsNeedBlood(user) {
+            const myBlood = user.bloodType;
+            const hospitals = getHospitals();
+            const container = document.getElementById('hospitalsNeedBlood');
+            const countBadge = document.getElementById('hospitalsNeedCount');
+            const matching = [];
+            hospitals.forEach(h => {
+                const inv = getHospitalInventory(h.id);
+                const qty = inv[myBlood] || 0;
+                const reqs = getEmergencyRequests().filter(r => r.hospitalId === h.id && r.bloodType === myBlood && r.status === 'active');
+                if (qty < 3 || reqs.length > 0) matching.push({ ...h, qty, hasEmergency: reqs.length > 0 });
+            });
+
+            if (countBadge) {
+                if (matching.length > 0) {
+                    countBadge.textContent = matching.length + ' مستشفى';
+                    countBadge.classList.remove('hidden');
+                } else {
+                    countBadge.classList.add('hidden');
+                }
+            }
+
+            if (matching.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center py-5 gap-2">
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                        </div>
+                        <p class="text-slate-400 text-xs text-center font-bold">مخزون فصيلتك كافٍ حالياً</p>
+                        <p class="text-slate-300 text-[10px] text-center">سنعلمك عند الحاجة</p>
+                    </div>`;
+                return;
+            }
+
+            // Sort: emergency first, then by qty asc
+            matching.sort((a, b) => (b.hasEmergency - a.hasEmergency) || (a.qty - b.qty));
+
+            container.innerHTML = matching.map(h => {
+                const isCritical = h.qty === 0;
+                const isLow = h.qty > 0 && h.qty < 3;
+                const levelLabel = h.hasEmergency ? 'حالة طارئة' : isCritical ? 'مخزون فارغ' : 'مخزون منخفض';
+                const levelColor = h.hasEmergency ? 'text-red-600 bg-red-50 border-red-200' : isCritical ? 'text-rose-600 bg-rose-50 border-rose-200' : 'text-orange-500 bg-orange-50 border-orange-200';
+                const dotColor = h.hasEmergency || isCritical ? 'bg-red-500' : 'bg-orange-400';
+
+                // 3 inventory dots
+                const dots = [0,1,2].map(i =>
+                    `<span class="inline-block w-2 h-2 rounded-full ${i < h.qty ? 'bg-emerald-400' : 'bg-slate-200'}"></span>`
+                ).join('');
+
+                return `
+                <div class="p-3 rounded-xl border mb-2 ${h.hasEmergency ? 'bg-red-50 border-red-200' : 'bg-white border-slate-100'} transition hover:shadow-sm">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="relative flex-shrink-0">
+                                <span class="w-2 h-2 rounded-full ${dotColor} inline-block ${h.hasEmergency ? 'animate-ping absolute' : ''}"></span>
+                                <span class="w-2 h-2 rounded-full ${dotColor} inline-block relative"></span>
+                            </span>
+                            <h4 class="font-black text-slate-800 text-xs truncate">${h.name}</h4>
+                        </div>
+                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full border flex-shrink-0 ${levelColor}">${levelLabel}</span>
+                    </div>
+                    <p class="text-slate-400 text-[10px] mb-2"><i class="fa-solid fa-location-dot ml-1 text-slate-300"></i>${h.location || h.city || '-'}</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-droplet text-[9px] text-slate-300"></i>
+                            <span class="text-[9px] text-slate-400 font-bold ml-1">المخزون</span>
+                            <div class="flex gap-0.5">${dots}</div>
+                            <span class="text-[9px] text-slate-400">${h.qty}/3</span>
+                        </div>
+                        <a href="search.html" class="text-[10px] font-black bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded-full transition flex items-center gap-1">
+                            <i class="fa-solid fa-heart-pulse text-[9px]"></i> تبرع الآن
+                        </a>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderEmergencyList(user) {
+            const allReqs = getEmergencyRequests().filter(r => r.status === 'active');
+            const hospitals = getHospitals();
+            const container = document.getElementById('emergencyList');
+            if (allReqs.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-sm text-center py-6">لا توجد طلبات نشطة حالياً.</p>';
+            } else {
+                container.innerHTML = allReqs.map(r => {
+                    const h = hospitals.find(ho => ho.id === r.hospitalId);
+                    const isUrgent = r.urgency === 'urgent';
+                    return `<div class="p-4 bg-red-50 rounded-2xl border ${isUrgent ? 'border-red-300' : 'border-red-100'} mb-3 w-full">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-red-700 font-black text-lg">${r.bloodType}</span>
+                            <span class="${isUrgent ? 'bg-red-600 text-white animate-pulse' : 'bg-blue-100 text-blue-600'} text-xs px-3 py-1 rounded-full font-bold">${isUrgent ? '🚨 عاجل جداً' : 'عادي'}</span>
+                        </div>
+                        <p class="text-slate-700 font-bold text-sm"><i class="fa-solid fa-droplet text-red-400 ml-1"></i>${r.quantity} وحدات مطلوبة</p>
+                        <p class="text-slate-500 text-xs mt-1.5"><i class="fa-solid fa-hospital text-slate-400 ml-1"></i>${h ? h.name : (r.hospitalName || '-')}</p>
+                        ${r.city ? `<p class="text-slate-400 text-xs mt-1"><i class="fa-solid fa-location-dot text-slate-300 ml-1"></i>${r.city}</p>` : ''}
+                        ${r.date ? `<p class="text-slate-400 text-xs mt-1"><i class="fa-solid fa-clock text-slate-300 ml-1"></i>${r.date}</p>` : ''}
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        // ===== Photo Upload =====
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const photoData = e.target.result;
+                const auth = getAuth();
+                if (auth && auth.user) {
+                    auth.user.photo = photoData;
+                    setAuth(auth);
+                    const donors = getDonors();
+                    const d = donors.find(x => String(x.id) === String(auth.user.id));
+                    if (d) { d.photo = photoData; setData(DATA_KEYS.donors, donors); }
+                }
+                ['sidebarPhotoImg','mobilePhotoImg'].forEach(id => {
+                    const img = document.getElementById(id);
+                    if (img) { img.src = photoData; img.classList.remove('hidden'); }
+                });
+                ['sidebarPhotoIcon','mobilePhotoIcon'].forEach(id => {
+                    const ic = document.getElementById(id);
+                    if (ic) ic.classList.add('hidden');
+                });
+                showToast('تم رفع الصورة بنجاح');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ===== Edit Profile =====
+        function openEditProfileModal() {
+            const user = getCurrentUser();
+            if (!user) return;
+            document.getElementById('editName').value = user.fullName || '';
+            document.getElementById('editPhone').value = user.phone || '';
+            document.getElementById('editPassword').value = '';
+            document.getElementById('editProfileModal').classList.remove('hidden');
+        }
+        function closeEditProfileModal() { document.getElementById('editProfileModal').classList.add('hidden'); }
+        function saveProfileEdits(event) {
+            event.preventDefault();
+            const auth = getAuth();
+            if (!auth || !auth.user) return;
+            const newName = document.getElementById('editName').value.trim();
+            const newPhone = document.getElementById('editPhone').value.trim();
+            const newPass = document.getElementById('editPassword').value;
+            if (!newName) { showToast('الاسم لا يمكن أن يكون فارغاً', 'error'); return; }
+            auth.user.fullName = newName;
+            auth.user.phone = newPhone;
+            if (newPass) auth.user.password = newPass;
+            setAuth(auth);
+            const donors = getDonors();
+            const d = donors.find(x => String(x.id) === String(auth.user.id));
+            if (d) {
+                d.fullName = newName;
+                d.phone = newPhone;
+                if (newPass) d.password = newPass;
+                setData(DATA_KEYS.donors, donors);
+            }
+            showToast('تم حفظ التعديلات بنجاح');
+            closeEditProfileModal();
+            renderUserDashboard();
+        }
+
+        // ===== Donation Form (Questionnaire) =====
+        function openDonationForm() {
+            const auth = getAuth();
+            if (!auth || auth.role !== 'donor') {
+                showToast('يجب تسجيل الدخول أولاً للتقديم', 'error');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+            // Populate hospital dropdown
+            const sel = document.getElementById('qHospital');
+            const hospitals = getHospitals();
+            sel.innerHTML = '<option value="">-- اختر المستشفى --</option>' +
+                hospitals.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
+            document.getElementById('donationFormModal').classList.remove('hidden');
+        }
+        function closeDonationForm() { document.getElementById('donationFormModal').classList.add('hidden'); }
+
+        function toggleDetail(id, show) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !show);
+        }
+
+        function submitDonationForm(event) {
+            event.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return;
+            const hospitalId = document.getElementById('qHospital').value;
+            if (!hospitalId) { showToast('يرجى اختيار المستشفى', 'error'); return; }
+            const hospitals = getHospitals();
+            const hospital = hospitals.find(h => String(h.id) === String(hospitalId));
+
+            const getVal = (name) => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : '-'; };
+
+            const questionnaire = {
+                donorId: user.id,
+                donorName: user.fullName,
+                donorBloodType: user.bloodType,
+                donorPhone: user.phone || '-',
+                donorEmail: user.email || '-',
+                donorCity: user.governorate || user.city || '-',
+                hospitalId: hospital.id,
+                hospitalName: hospital.name,
+                answers: {
+                    q1_healthy: getVal('q1'),
+                    q2_weight: getVal('q2'),
+                    q3_donatedRecently: getVal('q3'),
+                    q4_chronicDiseases: getVal('q4'),
+                    q4_details: document.getElementById('q4detail').value,
+                    q5_medications: getVal('q5'),
+                    q5_details: document.getElementById('q5detail').value,
+                    q6_surgery: getVal('q6'),
+                    q7_hepatitisAids: getVal('q7'),
+                    q8_pregnantBreastfeeding: getVal('q8'),
+                    q9_tattoo: getVal('q9'),
+                    q10_notes: document.getElementById('qNotes').value
+                }
+            };
+
+            saveDonorQuestionnaire(questionnaire);
+            showToast('تم إرسال استمارتك بنجاح! ستراجعها المستشفى قريباً.');
+            closeDonationForm();
+            event.target.reset();
+            renderUserDashboard();
+        }
+
+        // ===== Emergency Modal =====
+        function openEmergencyModal() {
+            const auth = getAuth();
+            if (!auth || auth.role !== 'donor') {
+                showToast('يجب تسجيل الدخول أولاً', 'error');
+                setTimeout(() => window.location.href = 'login.html', 1000);
+                return;
+            }
+            document.getElementById('emergencyModal').classList.remove('hidden');
+        }
+        function closeEmergencyModal() { document.getElementById('emergencyModal').classList.add('hidden'); }
+        function submitEmergencyRequest(event) {
+            event.preventDefault();
+            const user = getCurrentUser();
+            if (!user) { showToast('يجب تسجيل الدخول أولاً', 'error'); return; }
+            addEmergencyRequest({
+                hospitalId: null,
+                bloodType: document.getElementById('emergencyBlood').value,
+                quantity: document.getElementById('emergencyQty').value,
+                urgency: 'urgent',
+                city: document.getElementById('emergencyCity').value,
+                notes: document.getElementById('emergencyNotes').value,
+                requesterId: user.id,
+                requesterName: user.fullName
+            });
+            showToast('تم إرسال طلب الدم الطارئ بنجاح!');
+            closeEmergencyModal();
+            renderUserDashboard();
+        }
+
+        // ===== Tips Slider =====
+        const donationTips = [
+            { icon: '💧', text: 'اشرب كمية كافية من الماء قبل التبرع بساعتين على الأقل لتجنب الدوار.' },
+            { icon: '🍽️', text: 'تناول وجبة خفيفة صحية قبل التبرع وتجنب التبرع على معدة فارغة.' },
+            { icon: '⏰', text: 'يمكن التبرع بالدم الكامل كل 56 يوماً للرجال، وكل 84 يوماً للنساء.' },
+            { icon: '😴', text: 'احرص على النوم الجيد ليلة التبرع — النوم الكافي يرفع مناعتك ويسهّل العملية.' },
+            { icon: '🏃', text: 'تجنب المجهود البدني الشديد يوم التبرع، والراحة بعد التبرع مهمة جداً.' },
+            { icon: '❤️', text: 'كيس دم واحد قد ينقذ 3 أرواح! تبرعك هدية حياة لا تُقدَّر بثمن.' },
+            { icon: '🩺', text: 'التبرع بالدم ينشّط إنتاج خلايا الدم الجديدة ويُحسّن صحة القلب.' },
+            { icon: '🧴', text: 'احرص على ترطيب جسمك جيداً وتناول أطعمة غنية بالحديد قبل التبرع.' },
+            { icon: '📋', text: 'أبلغ الطاقم الطبي عن أي أدوية تتناولها قبل البدء في عملية التبرع.' },
+            { icon: '🌟', text: 'فصيلة O- هي المتبرع الشامل — يمكن إعطاؤها لأي شخص في حالات الطوارئ.' },
+            { icon: '🫀', text: 'التبرع المنتظم يقلل من خطر الإصابة بأمراض القلب والأوعية الدموية.' },
+            { icon: '🥗', text: 'أكل السبانخ والعدس والكبدة قبل التبرع يرفع نسبة الحديد في دمك.' },
+        ];
+        const TIP_THEMES = [
+            { bg: 'bg-gradient-to-br from-blue-50 to-sky-100',     border: 'border-blue-100',    iconBg: 'bg-blue-100',    btn: 'bg-blue-100 text-blue-600 hover:bg-blue-200',       dot: 'bg-blue-400' },
+            { bg: 'bg-gradient-to-br from-red-50 to-rose-100',     border: 'border-red-100',     iconBg: 'bg-red-100',     btn: 'bg-red-100 text-red-600 hover:bg-red-200',          dot: 'bg-red-400' },
+            { bg: 'bg-gradient-to-br from-amber-50 to-yellow-100', border: 'border-amber-100',   iconBg: 'bg-amber-100',   btn: 'bg-amber-100 text-amber-600 hover:bg-amber-200',    dot: 'bg-amber-400' },
+            { bg: 'bg-gradient-to-br from-emerald-50 to-green-100',border: 'border-emerald-100', iconBg: 'bg-emerald-100', btn: 'bg-emerald-100 text-emerald-600 hover:bg-emerald-200', dot: 'bg-emerald-400' },
+            { bg: 'bg-gradient-to-br from-purple-50 to-violet-100',border: 'border-purple-100',  iconBg: 'bg-purple-100',  btn: 'bg-purple-100 text-purple-600 hover:bg-purple-200', dot: 'bg-purple-400' },
+            { bg: 'bg-gradient-to-br from-pink-50 to-fuchsia-100', border: 'border-pink-100',    iconBg: 'bg-pink-100',    btn: 'bg-pink-100 text-pink-600 hover:bg-pink-200',       dot: 'bg-pink-400' },
+            { bg: 'bg-gradient-to-br from-teal-50 to-cyan-100',    border: 'border-teal-100',    iconBg: 'bg-teal-100',    btn: 'bg-teal-100 text-teal-600 hover:bg-teal-200',       dot: 'bg-teal-400' },
+        ];
+        let currentTipIndex = Math.floor(Math.random() * donationTips.length);
+        let tipInterval = null;
+
+        function renderTipSlider(animate) {
+            const card    = document.getElementById('tipCard');
+            const text    = document.getElementById('tipText');
+            const iconBox = document.getElementById('tipIconBox');
+            const dots    = document.getElementById('tipDots');
+            const btn     = document.getElementById('tipBtn');
+            if (!card || !text) return;
+            function _apply() {
+                const tip   = donationTips[currentTipIndex];
+                const theme = TIP_THEMES[currentTipIndex % TIP_THEMES.length];
+                text.textContent    = tip.text;
+                iconBox.textContent = tip.icon;
+                card.className      = `p-4 rounded-2xl border ${theme.bg} ${theme.border}`;
+                card.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+                iconBox.className   = `w-11 h-11 rounded-xl flex items-center justify-center text-2xl flex-shrink-0 shadow-sm ${theme.iconBg}`;
+                btn.className       = `text-xs px-3 py-1.5 rounded-full font-bold transition flex items-center gap-1.5 ${theme.btn}`;
+                dots.innerHTML      = donationTips.map((_, i) =>
+                    `<span class="h-2 ${i === currentTipIndex ? 'w-5 ' + theme.dot : 'w-2 bg-slate-200'} rounded-full transition-all duration-300 cursor-pointer" onclick="goToTip(${i})"></span>`
+                ).join('');
+                card.style.opacity   = '1';
+                card.style.transform = 'translateY(0)';
+            }
+            if (animate) {
+                card.style.opacity   = '0';
+                card.style.transform = 'translateY(8px)';
+                setTimeout(_apply, 270);
+            } else { _apply(); }
+        }
+        function randomTip() {
+            let n;
+            do { n = Math.floor(Math.random() * donationTips.length); } while (n === currentTipIndex && donationTips.length > 1);
+            currentTipIndex = n;
+            renderTipSlider(true);
+            if (tipInterval) { clearInterval(tipInterval); tipInterval = setInterval(randomTip, 7000); }
+        }
+        function nextTip() { currentTipIndex = (currentTipIndex + 1) % donationTips.length; renderTipSlider(true); }
+        function goToTip(i) { currentTipIndex = i; renderTipSlider(true); if (tipInterval) { clearInterval(tipInterval); tipInterval = setInterval(randomTip, 7000); } }
+
+        // ===== Notification Bell =====
+        function _initNotifBell() {
+            const auth = getAuth();
+            if (!auth || auth.role !== 'donor') return;
+            const wrapper = document.getElementById('notifBellWrapper');
+            if (wrapper) wrapper.style.removeProperty('display');
+
+            _refreshNotifBell(auth.user.id);
+            setInterval(() => _refreshNotifBell(auth.user.id), 5000);
+        }
+
+        function _refreshNotifBell(userId) {
+            const count = getUnreadCount(userId);
+            const badge = document.getElementById('notifBellBadge');
+            if (badge) {
+                if (count > 0) {
+                    badge.textContent = count > 9 ? '9+' : count;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleNotifPanel() {
+            const panel = document.getElementById('notifPanel');
+            if (!panel) return;
+            const isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden');
+            if (isHidden) _renderNotifList();
+        }
+
+        function _renderNotifList() {
+            const auth = getAuth();
+            if (!auth) return;
+            const list = document.getElementById('notifList');
+            if (!list) return;
+            const notifs = getNotifications().filter(n => n.donorId === String(auth.user.id));
+
+            // Update unread count badge in header
+            const unread = notifs.filter(n => !n.read).length;
+            const countEl = document.getElementById('notifUnreadCount');
+            if (countEl) {
+                if (unread > 0) {
+                    countEl.textContent = unread + ' جديد';
+                    countEl.classList.remove('hidden');
+                } else {
+                    countEl.classList.add('hidden');
+                }
+            }
+
+            if (!notifs.length) {
+                list.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-10 px-4 gap-3">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center">
+                            <i class="fa-regular fa-bell text-3xl text-slate-300"></i>
+                        </div>
+                        <p class="font-black text-slate-600 text-sm">لا توجد إشعارات بعد</p>
+                        <p class="text-slate-400 text-xs text-center leading-relaxed">ستصلك إشعارات هنا عند الموافقة أو رفض طلباتك</p>
+                    </div>`;
+                return;
+            }
+
+            const iconMap = { success: 'fa-circle-check text-emerald-500', error: 'fa-circle-xmark text-red-500', info: 'fa-circle-info text-blue-500' };
+            list.innerHTML = notifs.slice(0, 15).map(n => `
+                <div class="flex items-start gap-3 px-4 py-3 ${n.read ? 'bg-white' : 'bg-red-50'} hover:bg-slate-50 transition cursor-default">
+                    <i class="fa-solid ${iconMap[n.type] || iconMap.info} mt-0.5 text-base flex-shrink-0"></i>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold text-slate-700 leading-snug">${n.message}</p>
+                        <p class="text-[10px] text-slate-400 mt-1"><i class="fa-regular fa-clock ml-0.5"></i>${n.date} — ${n.time}</p>
+                    </div>
+                    ${!n.read ? '<span class="w-2 h-2 bg-red-500 rounded-full mt-1.5 flex-shrink-0"></span>' : ''}
+                </div>
+            `).join('');
+        }
+
+        function markNotifRead() {
+            const auth = getAuth();
+            if (auth) markAllRead(auth.user.id);
+            _refreshNotifBell(auth ? auth.user.id : null);
+            _renderNotifList();
+        }
+
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('notifPanel');
+            const wrapper = document.getElementById('notifBellWrapper');
+            if (panel && wrapper && !wrapper.contains(e.target)) {
+                panel.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderUserDashboard();
+            renderTipSlider(false);
+            tipInterval = setInterval(randomTip, 7000);
+            _initNotifBell();
+        });
+    </script>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-widget" class="fixed bottom-6 left-6 z-[90]">
+        <button onclick="toggleChatbot()" class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-700 rounded-full shadow-glow flex items-center justify-center text-white text-xl hover:scale-110 transition transform">
+            <i class="fa-solid fa-robot" id="chatbotIcon"></i>
+        </button>
+        <div id="chatbotPanel" class="hidden absolute bottom-16 left-0 w-72 bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-red-600 to-red-700 p-4 text-white">
+                <h4 class="font-bold text-sm"><i class="fa-solid fa-robot ml-2"></i> مساعد بنك الدم</h4>
+            </div>
+            <div id="chatbotMessages" class="h-52 overflow-y-auto p-3 space-y-2 bg-slate-50">
+                <div class="flex gap-2"><div class="w-7 h-7 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-robot text-xs"></i></div><div class="bg-white p-2.5 rounded-2xl rounded-tl-none shadow-sm text-xs text-slate-700">مرحباً! كيف يمكنني مساعدتك؟</div></div>
+            </div>
+            <div class="p-2 bg-white border-t border-slate-100 flex gap-2">
+                <input type="text" id="chatbotInput" placeholder="اكتب رسالتك..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none text-xs text-right" onkeypress="if(event.key==='Enter')sendChatbotMessage()">
+                <button onclick="sendChatbotMessage()" class="w-8 h-8 bg-red-600 text-white rounded-xl flex items-center justify-center hover:bg-red-700 transition"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleChatbot() {
+            const panel = document.getElementById('chatbotPanel');
+            const icon = document.getElementById('chatbotIcon');
+            panel.classList.toggle('hidden');
+            icon.className = panel.classList.contains('hidden') ? 'fa-solid fa-robot' : 'fa-solid fa-xmark';
+        }
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbotInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const container = document.getElementById('chatbotMessages');
+            container.innerHTML += `<div class="flex gap-2 flex-row-reverse"><div class="w-7 h-7 bg-slate-200 rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-user text-xs text-slate-600"></i></div><div class="bg-red-600 text-white p-2.5 rounded-2xl rounded-tr-none text-xs">${msg}</div></div>`;
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+            setTimeout(() => {
+                const replies = { 'تبرع': 'اضغط على "استمارة طلب التبرع" لتقديم طلبك!', 'مريض': 'اذهب لصفحة "طلب دم (مريض)" لتسجيل طلبك.', 'موعد': 'مواعيد التبرع تظهر بعد موافقة المستشفى.' };
+                let reply = 'شكراً لسؤالك! زر صفحة "تواصل معنا" للمزيد.';
+                for (const [k, v] of Object.entries(replies)) { if (msg.includes(k)) { reply = v; break; } }
+                container.innerHTML += `<div class="flex gap-2"><div class="w-7 h-7 bg-red-100 rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-robot text-xs text-red-600"></i></div><div class="bg-white p-2.5 rounded-2xl rounded-tl-none shadow-sm text-xs text-slate-700">${reply}</div></div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 500);
+        }
+    </script>
+    <script src="js/shared.js"></script>
+</body>
+</html>
